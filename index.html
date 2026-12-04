@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'eterno errar</title>
+<style>
+:root{
+ --ink:#24221e;--muted:#777064;--paper:#f3eee2;--paper2:#e9e0cf;--line:#cfc3ae;
+ --red:#8d382e;--gold:#9b762f;--green:#53634c;--shadow:0 8px 24px #241b1012;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d0c1;color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid #74664f;background:#4a4439;color:#fff8e9;padding:10px 14px;border-radius:4px}
+button:hover{background:#625847}
+button:disabled{opacity:.45;cursor:not-allowed}
+.shell{max-width:1180px;margin:0 auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:12px 4px 18px;border-bottom:2px solid var(--ink)}
+.brand{font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:.02em}
+.subtitle{color:var(--muted);font-style:italic;margin-top:5px}
+.datebox{text-align:right;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;margin-top:16px}
+.panel{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:5px;padding:15px;min-width:0}
+.panel h2,.panel h3{font-weight:normal;margin:0 0 10px}
+.panel h2{font-size:20px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel h3{font-size:17px;color:var(--red)}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.stat strong{font-weight:normal;text-align:right}
+.portrait{font-size:44px;text-align:center;padding:10px;background:var(--paper2);border-radius:4px;margin-bottom:10px}
+.small{font-size:13px;color:var(--muted)}
+.center{display:flex;flex-direction:column;gap:14px}
+.herohead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.herohead h2{border:0;padding:0;margin:0;font-size:23px}
+.pill{display:inline-block;border:1px solid var(--line);padding:2px 8px;border-radius:20px;font-size:12px;color:var(--muted);white-space:nowrap}
+.story{background:#fbf8f0;border-left:4px solid var(--gold);padding:13px 15px;margin:10px 0}
+.story .when{font-size:12px;color:var(--muted);margin-bottom:4px}
+.story p{margin:0}
+.story.major{border-left-color:var(--red)}
+.story.world{border-left-color:var(--green);background:#f3f5ec}
+.feed{max-height:430px;overflow:auto;padding-right:4px}
+.feed:empty:after{content:"Il cavaliere attende il primo capriccio della Fortuna.";color:var(--muted);font-style:italic}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--line);padding:7px 10px}
+.tabs button.active{background:var(--ink);color:var(--paper)}
+.tabcontent{display:none}.tabcontent.active{display:block}
+.person{padding:9px 0;border-bottom:1px dotted var(--line)}
+.map-wrap{background:#e8dcc2;border:1px solid #b9a782;border-radius:4px;padding:8px;box-shadow:inset 0 0 28px #8c704022}
+.map-svg .place-label{font:bold 12px Georgia,serif;fill:#493b2b;paint-order:stroke;stroke:#e9dfc9;stroke-width:3px;stroke-linejoin:round;}
+.map-svg{display:block;width:100%;height:auto;background:#e8dcc2;border-radius:2px}
+.map-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:13px}
+.map-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#625744}
+.map-key span{display:inline-flex;align-items:center;gap:5px}
+.map-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9b762f;border:1px solid #6f5422}
+.map-route{display:inline-block;width:20px;border-top:2px dashed #9b382e}
+.map-note{font-style:italic;color:#6f6049;font-size:13px;margin-top:8px}
+@media(max-width:620px){.map-wrap{padding:3px}.map-caption{font-size:12px}}
+.arc-card{padding:12px 0;border-bottom:1px solid var(--line)}.arc-card h3{margin:0 0 5px;color:var(--red)}.arc-card p{margin:5px 0}.milestone{background:#eee5d4;border-left:4px solid var(--gold);padding:12px 14px;margin:10px 0}.milestone h3{margin:0 0 5px;color:#6b4d1f}.arc-meta{font-size:12px;color:var(--muted);margin-bottom:5px}.person:last-child{border:0}
+.notice{padding:9px 11px;background:#eee5d4;border-radius:4px;font-size:13px;color:#514838;margin:8px 0}
+.progress{height:6px;background:var(--paper2);border-radius:10px;overflow:hidden;margin:5px 0 10px}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+.overlay{position:fixed;inset:0;background:#17140fbd;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--paper);padding:26px;border:1px solid var(--gold);box-shadow:0 20px 60px #0005}.intro-modal h1{font-size:clamp(30px,5vw,40px)}.intro-modal p{margin:12px 0}.intro-kicker{font-variant:small-caps;letter-spacing:.12em;color:var(--red);font-size:13px}.intro-rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+.modal h1{font-size:29px;font-weight:normal;margin:0 0 4px}
+.modal label{display:block;margin:12px 0 4px;color:var(--muted);font-size:14px}
+.modal input,.modal select,.modal textarea{width:100%;padding:10px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);border-radius:3px}.modal textarea{min-height:130px;resize:vertical;line-height:1.55}.poem-costs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}.poem-cost{border:1px solid var(--line);border-radius:4px;padding:7px 4px;text-align:center;background:#f8f3e8;font-size:12px}.poem-cost strong{display:block;font-size:16px;color:var(--red)}.poem-preview{background:#eee5d4;border-radius:4px;padding:9px 11px;font-size:13px;color:#514838;margin-top:8px;min-height:38px}
+.modal .actions{margin-top:18px}
+.empty{font-style:italic;color:var(--muted)}
+
+.soul-layout{display:grid;grid-template-columns:minmax(230px, .9fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:14px}
+.soul-frame{background:linear-gradient(145deg,#e7dcc5,#f7f0e2 48%,#dfd0b3);border:1px solid #b49b70;padding:13px;text-align:center;box-shadow:inset 0 0 28px #806b481c;position:relative}
+.soul-frame:before{content:"";position:absolute;inset:6px;border:1px solid #b49b70;pointer-events:none}
+.soul-portrait{max-width:390px;margin:0 auto;position:relative}
+.soul-portrait svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px #34281726)}
+.soul-name{font-size:23px;margin-top:5px;color:#392f25;letter-spacing:.04em}
+.soul-epithet{font-size:13px;color:#786344;font-style:italic;min-height:20px}
+.soul-reading{padding:8px 2px}.soul-reading h3{margin:0 0 12px;color:var(--red);font-weight:normal;font-size:19px}
+.soul-mark{padding:10px 0;border-bottom:1px dotted var(--line);font-size:14px}.soul-mark strong{font-weight:normal;color:#634b2d}.soul-mark .small{display:block;margin-top:3px}
+.soul-note{margin-top:14px;padding:12px;background:#eee5d4;border-left:3px solid var(--gold);font-style:italic;color:#554936;font-size:14px}
+.soul-footnote{font-size:13px;color:var(--muted);font-style:italic;margin-top:16px}
+@media(max-width:620px){.soul-layout{grid-template-columns:1fr}.soul-frame{max-width:420px;width:100%;margin:auto}}
+
+@media(max-width:900px){.layout{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:620px){.shell{padding:10px}.layout{grid-template-columns:1fr}.right{grid-column:auto;display:block}.datebox{font-size:12px}.feed{max-height:360px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div><div class="brand">L'eterno errar</div><div class="subtitle">Un'avventura cavalleresca senza fine</div></div>
+ <div class="datebox"><div id="worldDate">Anno I · Primavera</div><div id="runState">La Fortuna è in cammino</div><button id="musicBtn" style="margin-top:8px;padding:6px 10px;font-size:12px;background:transparent;color:var(--ink)">♫ Musica: spenta</button></div>
+</header>
+<div class="layout">
+ <aside class="panel">
+  <div class="portrait" id="portrait">♞</div>
+  <h2 id="heroName">Il cavaliere</h2>
+  <div class="small" id="heroLine">In attesa di una storia</div>
+  <div style="height:12px"></div>
+  <div class="stat"><span>Livello</span><strong id="level">1</strong></div>
+  <div class="stat"><span>Esperienza</span><strong id="xp">0</strong></div>
+  <div class="progress"><span id="xpbar"></span></div>
+  <div class="stat"><span>Fama</span><strong id="fame">Sconosciuto</strong></div>
+  <div class="stat"><span>Condizione</span><strong id="condition">In forma</strong></div>
+  <div class="stat"><span>Compagnia</span><strong id="company">Solo</strong></div>
+  <div class="stat"><span>Impresa</span><strong id="questLabel">Nessuna</strong></div><div id="questSummary" class="small" style="margin-top:5px">Nessuna impresa ancora conclusa.</div>
+  <div style="height:12px"></div>
+  <h3>Personalità</h3>
+  <div id="traits"></div>
+  <div style="height:12px"></div>
+  <h3>Fortuna beffarda</h3>
+  <div class="stat"><span>Punti Beffardi</span><strong id="pb">0</strong></div>
+  <div class="small" id="pbHint">La Fortuna attende i tuoi versi.</div>
+  <div style="height:10px"></div>
+  <button id="spendPB" style="width:100%">Componi una beffa poetica</button>
+  <div class="small" style="margin-top:7px">Affida alla Fortuna parole, immagini e un numero di Punti Beffardi.</div>
+ </aside>
+ <main class="center">
+  <section class="panel">
+   <div class="herohead"><div><h2>Il diario del cavaliere</h2><div class="small">Le imprese non aspettano che tu le comandi.</div></div><span class="pill" id="activity">In viaggio</span></div>
+   <div class="story major" id="currentQuest"><div class="when">La vicenda principale</div><p>Nessuna impresa reclama ancora il cavaliere.</p></div>
+   <div class="feed" id="diary"></div>
+   <div class="actions" style="margin-top:12px">
+    <button id="pauseBtn">Sospendi il tempo</button>
+   </div>
+   <div class="notice">Il cavaliere agisce autonomamente. Tu non puoi guidarlo: puoi soltanto affidare alla Fortuna i tuoi versi e attendere che li interpreti.</div>
+  </section>
+  <section class="panel">
+   <div class="tabs">
+    <button class="active" data-tab="chronicle">Cronaca dell'eroe</button>
+    <button data-tab="arcs">Vicende e pietre miliari</button>
+    <button data-tab="world">Cronaca universale</button>
+    <button data-tab="people">Persone e legami</button>
+    <button data-tab="objects">Oggetti</button>
+    <button data-tab="map">La carta</button>
+    <button data-tab="soul">Lo specchio dell'anima</button>
+   </div>
+   <div id="chronicle" class="tabcontent active"><div id="heroChronicle" class="feed"></div></div>
+   <div id="arcs" class="tabcontent"><div class="herohead"><div><h2>Le vicende del cavaliere</h2><div class="small">Storie che possono tacere, riaffiorare e cambiare il corso di una vita.</div></div><span class="pill" id="arcCount">0 / 5</span></div><div id="arcList"></div><h2 style="margin-top:20px">Pietre miliari</h2><div class="small">Gli esiti che hanno segnato per sempre questa vita errante.</div><div id="milestoneList"></div></div>
+   <div id="world" class="tabcontent"><div id="worldChronicle" class="feed"></div></div>
+   <div id="people" class="tabcontent"><div id="peopleList"></div></div>
+   <div id="objects" class="tabcontent"><div id="objectList"></div></div>
+   <div id="map" class="tabcontent">
+    <div class="herohead"><div><h2>La carta delle terre erranti</h2><div class="small">Una rappresentazione incerta, come conviene ai cartografi di questo mondo.</div></div><span class="pill">Carta non in scala</span></div>
+    <div class="map-wrap" style="margin-top:12px">
+     <svg id="worldMap" class="map-svg" viewBox="0 0 800 500" role="img" aria-label="Carta medievale delle terre attraversate dal cavaliere"></svg>
+     <div class="map-caption"><span id="mapCurrent">Il cavaliere è in viaggio.</span><span id="mapVisited">Luoghi visitati: 1</span></div>
+    </div>
+    <div class="map-key"><span><i class="map-dot"></i> Luogo conosciuto</span><span><i class="map-route"></i> Itinerario del cavaliere</span><span>♞ Posizione attuale</span></div>
+    <p class="map-note">Qui le distanze sono materia di leggenda: i monti si spostano, le isole appaiono e scompaiono, e non tutti i sentieri conducono dove promettono.</p>
+    <h3 style="margin-top:18px">Il cammino ricordato</h3><div id="mapItinerary" class="small"></div>
+   </div>
+   <div id="soul" class="tabcontent">
+    <div class="herohead"><div><h2>Lo specchio dell'anima</h2><div class="small">Non ciò che il cavaliere possiede, ma ciò che il viaggio ha fatto di lui.</div></div><span class="pill">Ritratto vivente</span></div>
+    <div class="soul-layout">
+     <div class="soul-frame"><div id="soulPortrait" class="soul-portrait" aria-label="Ritratto simbolico del cavaliere"></div><div class="soul-name" id="soulName"></div><div class="soul-epithet" id="soulEpithet"></div></div>
+     <div class="soul-reading"><h3>Ciò che il viaggio ha lasciato</h3><div id="soulMarks"></div><div class="soul-note" id="soulReflection"></div></div>
+    </div>
+    <p class="soul-footnote">Il ritratto non è un equipaggiamento: muta lentamente, secondo le ferite, le scelte, gli affetti, le vittorie e le sconfitte che la memoria del cavaliere conserva.</p>
+   </div>
+  </section>
+ </main>
+ <aside class="right">
+  <section class="panel">
+   <h2>Il mondo</h2>
+   <div class="stat"><span>Luogo</span><strong id="location">Parigi</strong></div>
+   <div class="stat"><span>Fazione</span><strong id="faction">Cristiana</strong></div>
+   <div class="stat"><span>Compagni</span><strong id="companions">Nessuno</strong></div>
+   <div class="notice" id="worldNote">La corte di Carlo Magno è inquieta. Molte strade conducono all'avventura.</div>
+  </section>
+  <section class="panel">
+   <h2>La Fortuna</h2>
+   <p class="small">La Fortuna non è giusta, né ragionevole. Talvolta premia, talvolta rovina, spesso fa entrambe le cose.</p>
+   <div class="stat"><span>Beffe in attesa</span><strong id="pending">0</strong></div>
+   <div id="pendingList" class="small"></div>
+   <div style="height:10px"></div>
+   <button id="saveBtn" style="width:100%">Salva la partita</button>
+   <button id="resetBtn" style="width:100%;margin-top:7px;background:transparent;color:var(--ink)">Ricomincia</button>
+  </section>
+ </aside>
+</div>
+<footer>Una piccola porzione di mondo, un numero incalcolabile di possibili avventure.</footer>
+</div>
+<div class="overlay" id="introduction">
+ <div class="modal intro-modal">
+  <div class="intro-kicker">Un mondo di avventure, incontri e capricci della Fortuna</div>
+  <h1>L'eterno errar</h1>
+  <p><em>L'eterno errar</em> è un piccolo universo cavalleresco che continua a vivere anche quando non lo guardi. Un cavaliere parte, viaggia, ama, combatte, si perde, incontra personaggi memorabili e talvolta finisce in situazioni che nessun cantore avrebbe osato inventare. Le sue vicende non seguono un percorso prestabilito: nascono dal caso, si intrecciano e si trasformano.</p>
+  <hr class="intro-rule">
+  <h3>Le sue ispirazioni</h3>
+  <p>Da <strong>Ludovico Ariosto</strong> e dall'<em>Orlando furioso</em> viene il gusto per il mondo cavalleresco brulicante di avventure: viaggi, duelli, amori, magie, rivalità, meraviglie e improvvisi rovesci della sorte. Come nel poema, il filo di una vicenda può incrociarne molti altri, e nessuna strada è davvero diritta.</p>
+  <p>Da <strong>Italo Calvino</strong>, in particolare dalla sua riflessione sulle combinazioni narrative e da opere come <em>Il castello dei destini incrociati</em>, viene l'idea di un racconto che si compone attraverso incontri, possibilità e incastri sempre diversi. Il gioco non riproduce quelle opere: ne raccoglie liberamente alcuni suggerimenti letterari.</p>
+  <hr class="intro-rule">
+  <h3>Che cosa fai tu?</h3>
+  <p>Non sei il comandante del cavaliere e non ne scegli le azioni. Puoi osservarne il cammino, leggere il diario e la cronaca del mondo, conoscere le persone che incontra e scoprire come cambiano le sue fortune. Il tempo scorre anche senza il tuo intervento: aspettare fa parte dell'esperienza.</p>
+  <p>I <strong>Punti Beffardi</strong> sono il tuo unico strumento d'intervento. Spendendoli, componi una beffa in versi e la affidi a un cantore itinerante. Le parole suggeriscono alla Fortuna creature, luoghi, persone e pericoli; non determinano mai con certezza ciò che accadrà. Più Punti Beffardi spendi, più profonde potranno essere le conseguenze. Le beffe più costose possono generare vicende maggiori, che si sviluppano nel tempo e lasciano pietre miliari permanenti nella biografia del cavaliere.</p>
+  <div class="notice">Qui non si tratta di vincere una storia, ma di vedere quale storia finirà per accadere.</div>
+  <div class="actions"><button id="introContinue">Entra nel mondo</button></div>
+ </div>
+</div>
+<div class="overlay" id="creation" style="display:none">
+ <div class="modal">
+  <h1>L'eterno errar</h1>
+  <div class="subtitle">Ogni cavaliere è il principio di una storia che non conosce la fine.</div>
+  <label for="nameInput">Nome del cavaliere</label><input id="nameInput" maxlength="24" placeholder="Es. Almerico" value="Almerico">
+  <label for="sexInput">Sesso</label><select id="sexInput"><option value="m">Uomo</option><option value="f">Donna</option></select>
+  <label for="factionInput">Fazione</label><select id="factionInput"><option value="cristiana">Cristiani</option><option value="mori">Mori</option></select>
+  <div class="actions"><button id="beginBtn">Affida il cavaliere alla Fortuna</button><button id="loadBtn" style="background:transparent;color:var(--ink)">Carica partita</button></div>
+  <p class="small">La personalità emergerà dalle sue azioni. Non potrai scegliere che uomo o donna diventerà.</p>
+ </div>
+</div>
+
+<div class="overlay" id="poemModal" style="display:none">
+ <div class="modal">
+  <div class="intro-kicker">La Fortuna ascolta, il cantore declama</div>
+  <h1>Componi una beffa</h1>
+  <p>Scrivi pochi versi, separandoli con <strong>/</strong>. Le parole non sono ordini: sono suggestioni che la Fortuna interpreterà.</p>
+  <div class="poem-costs">
+   <div class="poem-cost"><strong>10</strong>Scocciatura</div><div class="poem-cost"><strong>50</strong>Contrattempo</div><div class="poem-cost"><strong>100</strong>Complicazione</div><div class="poem-cost"><strong>250</strong>Evento grave</div><div class="poem-cost"><strong>500</strong>Destino</div>
+  </div>
+  <label for="poemCost">Punti Beffardi da spendere</label>
+  <select id="poemCost"><option value="10">10 PB · Piccola scocciatura</option><option value="50">50 PB · Contrattempo fastidioso</option><option value="100">100 PB · Complicazione importante</option><option value="250">250 PB · Evento impattante</option><option value="500">500 PB · Conseguenza straordinaria e permanente</option></select>
+  <label for="poemText">I tuoi versi</label>
+  <textarea id="poemText" maxlength="1200" placeholder="Nel bosco oscuro incontrerai il drago / la dama piangerà presso il castello / e il tuo cammino finirà nel fango"></textarea>
+  <div class="small" id="poemCount">Separa i versi con /. La Fortuna riconoscerà parole e famiglie di significato.</div>
+  <div class="poem-preview" id="poemPreview">Le parole riconosciute appariranno qui.</div>
+  <div class="actions"><button id="submitPoem">Affida i versi alla Fortuna</button><button id="cancelPoem" style="background:transparent;color:var(--ink)">Rinuncia</button></div>
+ </div>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE="eternoErrar_v1";
+const TRAITS=["Coraggio","Prudenza","Vanità","Astuzia","Galanteria","Generosità","Impulsività","Superstizione"];
+const LOCATIONS=["Parigi","Monti Pirenei","Borgogna","Rocca di Dordona","Foresta delle Ardenne","Saragozza","Albracca","Isole Ebridi","Castello incantato","Campagna di Parigi","Bosco delle Fate","Oriente","Roncisvalle","Fonte di Merlino","Isola di Ebuda","Regno di Logistilla","Giardino di Falerina","Monte della Sibilla","Valle del Nilo","Ponte della Morte","Rocca di Tristano","Terra dei Giganti","Castello di Morgante","Catai"];
+const MAP_PLACES={
+ "Parigi":{x:344,y:184,kind:"city"},"Monti Pirenei":{x:250,y:345,kind:"mountain"},"Borgogna":{x:420,y:220,kind:"town"},"Rocca di Dordona":{x:470,y:285,kind:"castle"},"Foresta delle Ardenne":{x:400,y:125,kind:"forest"},"Saragozza":{x:190,y:375,kind:"town"},"Albracca":{x:650,y:275,kind:"castle"},"Isole Ebridi":{x:180,y:95,kind:"island"},"Castello incantato":{x:555,y:145,kind:"magic"},"Campagna di Parigi":{x:305,y:230,kind:"field"},"Bosco delle Fate":{x:520,y:365,kind:"forest"},"Oriente":{x:720,y:360,kind:"town"},
+ "Roncisvalle":{x:235,y:300,kind:"mountain"},"Fonte di Merlino":{x:500,y:185,kind:"magic"},"Isola di Ebuda":{x:610,y:92,kind:"island"},"Regno di Logistilla":{x:720,y:265,kind:"castle"},"Giardino di Falerina":{x:555,y:330,kind:"magic"},"Monte della Sibilla":{x:320,y:405,kind:"mountain"},"Valle del Nilo":{x:680,y:425,kind:"field"},"Ponte della Morte":{x:465,y:245,kind:"castle"},"Rocca di Tristano":{x:105,y:260,kind:"castle"},"Terra dei Giganti":{x:565,y:405,kind:"mountain"},"Castello di Morgante":{x:385,y:310,kind:"castle"},"Catai":{x:755,y:390,kind:"town"}
+};
+const ROUTES={
+ "Parigi":["Campagna di Parigi","Borgogna","Foresta delle Ardenne","Isole Ebridi","Rocca di Tristano"],
+ "Campagna di Parigi":["Parigi","Borgogna","Foresta delle Ardenne","Rocca di Tristano"],
+ "Borgogna":["Parigi","Campagna di Parigi","Foresta delle Ardenne","Rocca di Dordona","Ponte della Morte"],
+ "Foresta delle Ardenne":["Parigi","Borgogna","Isole Ebridi","Castello incantato","Fonte di Merlino"],
+ "Isole Ebridi":["Foresta delle Ardenne","Parigi","Castello incantato","Isola di Ebuda"],
+ "Rocca di Dordona":["Borgogna","Monti Pirenei","Bosco delle Fate","Albracca","Ponte della Morte","Castello di Morgante"],
+ "Monti Pirenei":["Rocca di Dordona","Saragozza","Borgogna","Roncisvalle","Monte della Sibilla"],
+ "Saragozza":["Monti Pirenei","Albracca","Oriente","Roncisvalle","Valle del Nilo"],
+ "Albracca":["Saragozza","Rocca di Dordona","Bosco delle Fate","Oriente","Castello incantato","Regno di Logistilla","Giardino di Falerina"],
+ "Bosco delle Fate":["Rocca di Dordona","Albracca","Castello incantato","Giardino di Falerina","Castello di Morgante"],
+ "Castello incantato":["Foresta delle Ardenne","Isole Ebridi","Albracca","Bosco delle Fate","Oriente","Fonte di Merlino","Isola di Ebuda"],
+ "Oriente":["Saragozza","Albracca","Castello incantato","Regno di Logistilla","Valle del Nilo","Catai"],
+ "Roncisvalle":["Monti Pirenei","Saragozza","Rocca di Tristano","Monte della Sibilla"],
+ "Fonte di Merlino":["Foresta delle Ardenne","Castello incantato","Ponte della Morte","Rocca di Dordona"],
+ "Isola di Ebuda":["Isole Ebridi","Castello incantato","Regno di Logistilla"],
+ "Regno di Logistilla":["Albracca","Oriente","Isola di Ebuda","Catai"],
+ "Giardino di Falerina":["Bosco delle Fate","Albracca","Terra dei Giganti","Castello di Morgante"],
+ "Monte della Sibilla":["Monti Pirenei","Roncisvalle","Castello di Morgante","Valle del Nilo"],
+ "Valle del Nilo":["Saragozza","Oriente","Monte della Sibilla","Catai"],
+ "Ponte della Morte":["Borgogna","Rocca di Dordona","Fonte di Merlino","Castello di Morgante"],
+ "Rocca di Tristano":["Parigi","Campagna di Parigi","Roncisvalle","Isole Ebridi"],
+ "Terra dei Giganti":["Giardino di Falerina","Castello di Morgante","Valle del Nilo","Catai"],
+ "Castello di Morgante":["Rocca di Dordona","Bosco delle Fate","Monte della Sibilla","Ponte della Morte","Giardino di Falerina","Terra dei Giganti"],
+ "Catai":["Oriente","Regno di Logistilla","Valle del Nilo","Terra dei Giganti"]
+};
+const NAMES=["Bradamante","Rinaldo","Angelica","Astolfo","Ferraù","Sacripante","Zerbino","Isabella","Rodomonte","Fiordiligi","Oliviero","Marfisa","Guidon Selvaggio","Doralice","Atlante","Alcina","Ruggiero","Brandimarte","Agramante","Gradasso","Melissa","Medoro","Cloridano","Olimpia","Bireno","Agricane","Prasildo","Iroldo","Tisbina","Fiordelisa","Trufaldino","Morgante","Margutte","Gano","Marsilio","Guerino","Antinisca","Sibilla Appenninica","Prete Gianni"];
+const COMPANION_NAMES=["Bradamante","Rinaldo","Astolfo","Zerbino","Oliviero","Marfisa","Guidon Selvaggio","Ruggiero","Brandimarte","Medoro","Cloridano","Olimpia","Bireno","Prasildo","Iroldo","Fiordelisa","Guerino","Antinisca"];
+const LITERARY_CHARACTERS=[
+ {name:"Orlando",work:"Orlando furioso",role:"paladino",kind:"hero",rarity:2,description:"Il più famoso dei paladini, valoroso e destinato a una passione rovinosa."},
+ {name:"Rinaldo",work:"Orlando furioso e Orlando innamorato",role:"paladino",kind:"hero",rarity:3,description:"Cavaliere impetuoso della casa di Chiaromonte, spesso trascinato in contese e avventure."},
+ {name:"Angelica",work:"Orlando furioso e Orlando innamorato",role:"principessa del Catai",kind:"heroine",rarity:3,description:"Principessa bellissima e astuta, capace di mettere in movimento interi eserciti."},
+ {name:"Bradamante",work:"Orlando furioso e Orlando innamorato",role:"dama guerriera",kind:"heroine",rarity:3,description:"Guerriera valorosa, innamorata di Ruggiero e pari ai migliori campioni."},
+ {name:"Ruggiero",work:"Orlando furioso",role:"cavaliere errante",kind:"hero",rarity:3,description:"Guerriero di grande valore, legato al destino della casa estense."},
+ {name:"Astolfo",work:"Orlando furioso",role:"paladino avventuroso",kind:"hero",rarity:3,description:"Cavaliere brillante e intraprendente, celebre per le sue imprese meravigliose."},
+ {name:"Rodomonte",work:"Orlando furioso",role:"re saraceno e campione",kind:"antagonist",rarity:2,description:"Guerriero formidabile, orgoglioso e terribile in battaglia."},
+ {name:"Mandricardo",work:"Orlando furioso",role:"re guerriero",kind:"antagonist",rarity:2,description:"Campione superbo, sempre in cerca di armi, gloria e nuove contese."},
+ {name:"Marfisa",work:"Orlando furioso e Orlando innamorato",role:"guerriera",kind:"heroine",rarity:2,description:"Dama d'armi eccezionale, fiera e indipendente."},
+ {name:"Agramante",work:"Orlando furioso",role:"imperatore d'Africa",kind:"antagonist",rarity:1,description:"Sovrano che guida la grande guerra contro Carlo Magno."},
+ {name:"Gradasso",work:"Orlando innamorato e Orlando furioso",role:"re guerriero",kind:"antagonist",rarity:2,description:"Re potentissimo, mosso dal desiderio di conquistare armi degne della propria forza."},
+ {name:"Atlante",work:"Orlando furioso",role:"mago e incantatore",kind:"magician",rarity:2,description:"Mago potente, ricorre agli incanti per proteggere Ruggiero dal suo destino."},
+ {name:"Alcina",work:"Orlando furioso",role:"maga e sovrana incantatrice",kind:"magician",rarity:1,description:"Incantatrice che governa un regno di seduzioni e metamorfosi."},
+ {name:"Melissa",work:"Orlando furioso",role:"maga benevola",kind:"magician",rarity:1,description:"Incantatrice che protegge Bradamante e interviene contro gli inganni di Alcina."},
+ {name:"Medoro",work:"Orlando furioso",role:"giovane guerriero",kind:"hero",rarity:2,description:"Giovane saraceno la cui storia d'amore con Angelica muta il destino di Orlando."},
+ {name:"Olimpia",work:"Orlando furioso",role:"principessa",kind:"heroine",rarity:2,description:"Dama perseguitata da una vicenda amorosa e politica assai crudele."},
+ {name:"Bireno",work:"Orlando furioso",role:"duca e cavaliere",kind:"hero",rarity:1,description:"Cavaliere legato alla sventurata vicenda di Olimpia."},
+ {name:"Zerbino",work:"Orlando furioso",role:"principe di Scozia",kind:"hero",rarity:2,description:"Cavaliere cortese e valoroso, legato a Isabella."},
+ {name:"Isabella",work:"Orlando furioso",role:"dama innamorata",kind:"heroine",rarity:2,description:"Dama fedele a Zerbino, protagonista di una vicenda dolorosa."},
+ {name:"Brandimarte",work:"Orlando furioso e Orlando innamorato",role:"paladino",kind:"hero",rarity:2,description:"Compagno leale di Orlando, noto per coraggio e amicizia."},
+ {name:"Agricane",work:"Orlando innamorato",role:"re dei Tartari",kind:"antagonist",rarity:2,description:"Sovrano guerriero che affronta Orlando in un celebre duello."},
+ {name:"Prasildo",work:"Orlando innamorato",role:"cavaliere innamorato",kind:"hero",rarity:1,description:"Cavaliere coinvolto in una complessa vicenda d'amore e fedeltà."},
+ {name:"Iroldo",work:"Orlando innamorato",role:"cavaliere",kind:"hero",rarity:1,description:"Amico di Prasildo, legato alla vicenda di Tisbina."},
+ {name:"Tisbina",work:"Orlando innamorato",role:"dama",kind:"heroine",rarity:1,description:"Dama al centro di una storia di amore, ingegno e sacrificio."},
+ {name:"Fiordelisa",work:"Orlando innamorato",role:"dama e compagna d'avventure",kind:"heroine",rarity:1,description:"Dama che accompagna alcune delle vicende del poema boiardesco."},
+ {name:"Morgante",work:"Morgante",role:"gigante convertito e compagno d'armi",kind:"giant",rarity:2,description:"Gigante dalla forza smisurata, generoso e spesso protagonista di episodi comici."},
+ {name:"Margutte",work:"Morgante",role:"gigante e compagno di strada",kind:"giant",rarity:1,description:"Compagno bizzarro di Morgante, di appetiti smisurati e morale assai elastica."},
+ {name:"Gano",work:"Morgante e tradizione carolingia",role:"traditore di corte",kind:"antagonist",rarity:1,description:"Figura ambigua e infida, associata al tradimento dei paladini."},
+ {name:"Marsilio",work:"Morgante e tradizione carolingia",role:"sovrano saraceno",kind:"antagonist",rarity:1,description:"Re avversario dei Franchi nelle vicende carolinge."},
+ {name:"Guerino",work:"Guerino il Meschino",role:"cavaliere errante",kind:"hero",rarity:2,description:"Protagonista di un lungo viaggio di prove, ricerche e meraviglie."},
+ {name:"Antinisca",work:"Guerino il Meschino",role:"principessa e dama",kind:"heroine",rarity:1,description:"Figura legata alle vicende amorose e cavalleresche di Guerino."},
+ {name:"Sibilla Appenninica",work:"Guerino il Meschino",role:"profetessa e signora della montagna",kind:"magician",rarity:1,description:"Misteriosa signora della grotta montana, custode di conoscenze e tentazioni."},
+ {name:"Prete Gianni",work:"Guerino il Meschino e tradizione dei viaggi meravigliosi",role:"sovrano leggendario",kind:"hero",rarity:1,description:"Sovrano cristiano d'Oriente, avvolto da racconti di ricchezza e meraviglia."},
+ {name:"Fiordiligi",work:"Orlando furioso",role:"dama e compagna di Brandimarte",kind:"heroine",rarity:1,description:"Dama fedele a Brandimarte, legata alle vicende della compagnia di Orlando."},
+ {name:"Pinabello",work:"Orlando furioso",role:"cavaliere di Maganza",kind:"antagonist",rarity:1,description:"Cavaliere sleale, la cui condotta mette in pericolo Bradamante."},
+ {name:"Gabrina",work:"Orlando furioso",role:"vecchia astuta e ingannatrice",kind:"antagonist",rarity:1,description:"Figura ambigua e opportunista, capace di trascinare altri nelle proprie macchinazioni."},
+ {name:"Orrilo",work:"Orlando furioso",role:"brigante invulnerabile",kind:"antagonist",rarity:1,description:"Avversario prodigioso, la cui invulnerabilità dipende da un segreto nascosto."}
+];
+const PLACE_STORIES={
+ "Parigi":["ascoltò sotto le finestre del palazzo una disputa fra araldi che non riuscivano a concordare sull'ordine di precedenza dei regni.","vide Carlo Magno ricevere un messaggero coperto di polvere, il quale portava notizie diverse a seconda di chi lo interrogasse."],
+ "Monti Pirenei":["attraversò un passo battuto da venti gelidi e trovò una croce di legno con i nomi di tre viandanti scomparsi.","una guida basca gli mostrò un sentiero che, a suo dire, compariva soltanto quando le nuvole coprivano le cime."],
+ "Borgogna":["fu ospitato in una sala dove due casate rivali brindavano alla stessa pace, pur senza rivolgersi la parola.","un vecchio vignaiolo gli narrò di un cavaliere che aveva lasciato in pegno il proprio nome per una botte di vino."],
+ "Rocca di Dordona":["trovò il ponte levatoio abbassato e la guarnigione intenta a discutere se il signore della rocca fosse partito o non fosse mai esistito.","un castellano gli mostrò una sala d'armi nella quale ogni scudo recava il blasone di una famiglia ormai estinta."],
+ "Foresta delle Ardenne":["seguì per un tratto una processione di cervi bianchi che scomparve dietro alberi troppo vicini fra loro.","si imbatté in un eremita che conosceva il nome di ogni viandante, ma non ricordava il proprio."],
+ "Saragozza":["assistette a una disputa fra mercanti franchi e saraceni, conclusa da un giudice che impose a entrambi di pagare il vino della riconciliazione.","ricevette da un messaggero una lettera indirizzata a un cavaliere morto da molti anni, con il sigillo ancora intatto."],
+ "Albracca":["udì raccontare di una principessa che aveva respinto un esercito con una sola risposta e un portone ben chiuso.","incontrò un araldo che cercava un campione disposto a difendere una causa già dimenticata dai suoi stessi signori."],
+ "Isole Ebridi":["si riparò in una cappella battuta dalla pioggia, dove un marinaio giurava di aver visto una nave navigare controvento e senza equipaggio.","trovò sulla riva un remo intagliato con una data futura e il nome di una città lontana."],
+ "Castello incantato":["percorse tre corridoi e tornò nella stessa sala, dove il proprio riflesso sembrava indossare un'armatura diversa.","una voce dietro una porta gli offrì ciò che più desiderava, ma non seppe dire se avesse parlato ad alta voce."],
+ "Campagna di Parigi":["si fermò presso un campo dove contadini e soldati disputavano su chi avesse diritto all'ultimo covone.","un falconiere gli mostrò un rapace addestrato a tornare soltanto quando nessuno lo chiamava."],
+ "Bosco delle Fate":["trovò un sentiero cosparso di petali che conduceva a una tavola apparecchiata per ospiti invisibili.","una fanciulla gli domandò la strada per un luogo che il cavaliere non aveva mai sentito nominare, ma che compariva sulla sua carta."],
+ "Oriente":["incontrò un mercante che portava tre mappe dello stesso regno, ciascuna con confini e sovrani differenti.","un astronomo gli mostrò una stella che, secondo i suoi calcoli, sorgeva soltanto per chi aveva smarrito la strada."],
+ "Roncisvalle":["udì il vento risuonare fra i passi montani, dove i viandanti ricordano ancora un'antica battaglia.","incontrò un pellegrino che cercava i nomi dei paladini caduti a Roncisvalle."],
+ "Fonte di Merlino":["trovò presso la fonte una coppa colma d'acqua che rifletteva un cielo diverso da quello sovrastante.","udì una voce profetica provenire dalla sorgente, ma non riuscì a distinguere se fosse un presagio o il gorgoglio dell'acqua."],
+ "Isola di Ebuda":["scorse sulla spiaggia catene spezzate e impronte enormi dirette verso l'interno dell'isola.","un pescatore lo avvertì di non avvicinarsi alle scogliere, dove una creatura marina reclama tributi."],
+ "Regno di Logistilla":["fu accolto da messaggeri di una corte saggia, dove la magia pare obbedire a regole più benevole.","un custode gli indicò la via per il palazzo della regina, ammonendolo a non cedere alle lusinghe delle apparenze."],
+ "Giardino di Falerina":["si smarrì in un giardino incantato, dove i sentieri mutavano a ogni passo.","vide statue armate muovere gli occhi al suo passaggio e preferì non chiedere spiegazioni."],
+ "Monte della Sibilla":["raggiunse una grotta dalla quale proveniva un canto che prometteva risposte a ogni domanda.","una vecchia guida gli narrò della Sibilla e delle porte che si aprono soltanto a chi sa resistere alle tentazioni."],
+ "Valle del Nilo":["incontrò una carovana che trasportava sete, spezie e notizie di regni lontani.","vide le rovine di un tempio sulle cui pareti erano raffigurati cavalieri mai nominati nelle cronache."],
+ "Ponte della Morte":["un custode armato gli impose di dichiarare il proprio nome e la più grande delle sue paure prima di lasciarlo passare.","trovò sul ponte un guanto insanguinato e una sfida scritta su pergamena."],
+ "Rocca di Tristano":["fu ospitato da un castellano che raccontava senza sosta una storia d'amore tragica e interminabile.","un araldo annunciò una giostra in onore di una dama che nessuno aveva mai visto."],
+ "Terra dei Giganti":["vide colline che da lontano sembravano tumuli, ma da vicino si rivelarono enormi elmi abbandonati.","incontrò un pastore che sosteneva di aver smarrito un gregge grande quanto un esercito."],
+ "Castello di Morgante":["trovò una tavola imbandita per ospiti giganteschi e un boccale nel quale avrebbe potuto fare il bagno.","un oste gli raccontò le gesta di un gigante generoso, ma non seppe dire se fosse ancora in viaggio."],
+ "Catai":["incontrò mercanti che parlavano di una principessa capace di governare con astuzia e fermezza.","ricevette notizie di una corte lontana, dove gli ambasciatori vengono messi alla prova con enigmi." ]
+};
+const CANTOR_VERSES=[
+ {text:"Le donne, i cavallier, l'arme, gli amori, / le cortesie, l'audaci imprese io canto.",source:"Ludovico Ariosto, Orlando furioso, I, 1"},
+ {text:"Oh gran bontà de' cavallieri antiqui!",source:"Ludovico Ariosto, Orlando furioso, I, 22"},
+ {text:"Dirò d'Orlando in un medesmo tratto / cosa non detta in prosa mai, né in rima.",source:"Ludovico Ariosto, Orlando furioso, I, 2"}
+];
+const EVENTS=[
+ {id:"journey",family:"viaggio",w:15,kind:"ordinary",texts:["proseguì lungo una strada polverosa, senza incontrare anima viva.","attraversò una regione selvaggia, dove il vento portava notizie contraddittorie.","pernottò in una locanda assai rumorosa, ma almeno il vino era onesto.","si smarrì per qualche ora e sostenne poi di averlo fatto apposta."],time:[.5,1.5],xp:1},
+ {id:"meeting",family:"incontro",w:12,kind:"ordinary",texts:["incontrò un cavaliere sconosciuto, che lo salutò con sospetta cortesia.","si imbatté in una dama accompagnata da due servi armati.","conobbe un pellegrino che sembrava sapere molto più di quanto dicesse.","incontrò un mercante in fuga da creditori, briganti o entrambi."],time:[.2,1],xp:2},
+ {id:"brigands",family:"pericolo",w:8,kind:"significant",texts:["fu assalito da alcuni briganti che avevano sottovalutato la sua fama.","venne sfidato da tre uomini armati presso un ponte.","si trovò circondato da predoni, i quali ebbero presto motivo di pentirsi."],time:[.1,.4],xp:4,combat:true},
+ {id:"duel",family:"combattimento",w:6,kind:"significant",texts:["un cavaliere lo accusò di viltà e pretese soddisfazione.","un guerriero arrogante gli sbarrò il passo e lo sfidò a duello.","una disputa nata per un cavallo degenerò in uno scontro."],time:[.1,.3],xp:5,combat:true},
+ {id:"lady",family:"amore",w:7,kind:"significant",texts:["vide una dama e ne rimase colpito oltre ogni prudenza.","una giovane nobile gli chiese aiuto, ma i suoi occhi raccontavano un'altra storia.","una dama gli affidò un pegno, pregandolo di conservarlo fino al loro prossimo incontro."],time:[.5,2],xp:3,romance:true},
+ {id:"magic",family:"meraviglia",w:4,kind:"rare",texts:["un cervo bianco lo guidò fino a una fonte che non compariva su alcuna carta.","una voce uscì da un albero cavo e gli rivelò il nome di un nemico lontano.","un mago gli offrì ospitalità in un castello che appariva e scompariva nella nebbia."],time:[.2,1],xp:5,magic:true},
+ {id:"mishap",family:"beffa",w:8,kind:"ordinary",texts:["il suo cavallo lo disarcionò davanti a un gruppo di contadini divertiti.","perse una lettera importante e ne trovò una assai più compromettente.","un equivoco lo fece passare per il promesso sposo di una vedova energica.","un oste lo scambiò per un ladro e gli presentò un conto memorabile."],time:[.1,.7],xp:2},
+ {id:"quest",family:"impresa",w:5,kind:"significant",texts:["seppe di una fanciulla prigioniera in una torre oltre i monti.","un vecchio gli chiese di recuperare una reliquia scomparsa.","giunse notizia di un mostro che terrorizzava i viandanti presso un guado.","un nobile gli affidò la ricerca di un cavaliere scomparso."],time:[.2,.8],xp:3,newQuest:true},
+ {id:"idle",family:"ozio",w:8,kind:"ordinary",texts:["trascorse una giornata senza imprese, dedicandosi al riposo e a un pasto abbondante.","si fermò in un villaggio e ascoltò le storie degli abitanti.","passò il pomeriggio a lucidare l'armatura e a vantarsi delle proprie imprese."],time:[.5,1.5],xp:1},
+ {id:"companion",family:"compagnia",w:5,kind:"significant",texts:["un cavaliere gli propose di viaggiare insieme per qualche tempo.","un vecchio compagno lo raggiunse, portando notizie e una richiesta d'aiuto.","si unì a una piccola compagnia diretta verso la frontiera."],time:[.3,1],xp:3,newCompanion:true},
+ {id:"capture",family:"sventura",w:2,kind:"rare",texts:["cadde in un'imboscata e venne fatto prigioniero.","una pozione lo gettò in un sonno profondo, dal quale non riuscì a destarsi da solo."],time:[1,3],xp:2,capture:true},
+ {id:"world",family:"vicenda mondiale",w:3,kind:"rare",texts:["giunse la notizia che le truppe di Carlo Magno si erano mosse verso la frontiera.","si diffuse la voce della caduta di una fortezza nelle terre d'Africa.","alla corte si parlava di una principessa scomparsa e di un mago misterioso."],time:[.3,1],xp:2,world:true},
+ {id:"comic",family:"impresa eroicomica",w:7,kind:"significant",texts:["accettò una sfida solenne, salvo scoprire che il rivale era un nano armato di padella e assai permaloso.","difese l'onore di una dama che si rivelò essere la moglie del giudice locale.","inseguì per ore un ladro, che alla fine si scoprì essere il suo stesso scudiero travestito.","fu proclamato campione di una giostra, dopo che tutti gli altri cavalieri avevano sbagliato strada.","venne scambiato per un celebre mago e invitato a guarire il mal di denti di un barone.","sfidò un gigante che volle discutere per un'intera mattina la precedenza a tavola."],time:[.2,.8],xp:3,comic:true},
+ {id:"animal",family:"incontro singolare",w:5,kind:"ordinary",texts:["un corvo gli rubò un bottone dell'armatura e lo seguì per mezza giornata.","un cavallo senza cavaliere lo condusse fino a una locanda isolata.","un cane affamato lo adottò con ostinazione.","un falco lasciò cadere ai suoi piedi un guanto ricamato."],time:[.2,.8],xp:2},
+ {id:"tournament",family:"giostra",w:4,kind:"significant",texts:["venne invitato a una giostra organizzata da un signore locale.","assistette a una gara d'armi che degenerò in una disputa fra due casate.","un araldo lo iscrisse per errore a una competizione di tiro con l'arco."],time:[.2,.7],xp:3},
+ {id:"mystery",family:"mistero",w:4,kind:"significant",texts:["trovò una porta murata sulla quale era inciso il proprio nome.","ricevette una lettera priva di firma che annunciava un tradimento imminente.","un eremita gli mostrò una strada che, secondo le mappe, non esisteva.","udì il proprio nome pronunciato da una cappella abbandonata."],time:[.3,1],xp:3},
+ {id:"charity",family:"generosità",w:4,kind:"ordinary",texts:["divise il pane con una famiglia di contadini in difficoltà.","scortò alcuni pellegrini attraverso una regione insicura.","pagò il debito di un giovane scudiero, che promise di ricordarsene."],time:[.3,1],xp:2},
+ {id:"court",family:"intrigo di corte",w:4,kind:"significant",texts:["un consigliere gli confidò una notizia che avrebbe potuto compromettere un potente signore.","fu invitato a un banchetto nel quale ogni brindisi nascondeva una minaccia.","due nobili rivali cercarono di attirarlo dalla propria parte."],time:[.2,.8],xp:3},
+ {id:"relic",family:"ritrovamento",w:3,kind:"rare",texts:["rinvenne in una cappella una piccola reliquia avvolta in seta.","trovò una moneta antichissima con il volto di un sovrano sconosciuto.","un pellegrino gli affidò una pergamena che nessuno sapeva leggere."],time:[.2,.8],xp:4,objectReward:true}
+
+ ,{id:"hospitality",family:"ospitalità",w:4,kind:"ordinary",texts:["trovò rifugio in un'abbazia, dove i monaci lo accolsero con una zuppa memorabile.","fu ospitato in un maniero la cui padrona pretendeva di conoscere il futuro.","accettò un letto in una locanda, ma dovette condividerlo con un cantastorie insonne.","venne accolto da contadini che lo credettero un emissario imperiale."],time:[.2,.9],xp:2}
+ ,{id:"hunt",family:"caccia",w:4,kind:"significant",texts:["si unì a una battuta di caccia e finì per inseguire un cinghiale fin dentro una cappella.","seguì le tracce di un cervo bianco fino a una radura cosparsa di armi antiche.","accettò di liberare i campi da un lupo enorme, che si rivelò assai più astuto del previsto.","scambiò un cespuglio mosso dal vento per una fiera e mise in allarme un'intera compagnia."],time:[.2,.8],xp:3}
+ ,{id:"pilgrimage",family:"pellegrinaggio",w:3,kind:"ordinary",texts:["accompagnò un vecchio pellegrino fino a un santuario sulla strada per Roma.","visitò un eremo dove una campana suonava senza che nessuno la toccasse.","incontrò una processione che portava in salvo le reliquie di un santo locale."],time:[.4,1.1],xp:2}
+ ,{id:"weather",family:"tempo e natura",w:4,kind:"ordinary",texts:["venne sorpreso da una grandinata che ridusse il suo mantello a un colabrodo.","attraversò una valle avvolta da una nebbia così fitta che perse persino il rumore del proprio cavallo.","trovò riparo da un temporale sotto un ponte, in compagnia di tre contrabbandieri.","una piena improvvisa lo costrinse a cercare un guado più a monte."],time:[.2,.9],xp:1}
+ ,{id:"wager",family:"scommessa",w:3,kind:"significant",texts:["scommise la propria spada di riserva su una gara di dadi e vinse una gallina.","accettò una gara di bevute con un mercante e si risvegliò in un carro di cavoli.","puntò il proprio mantello in una partita e lo recuperò grazie a un colpo di fortuna.","fu coinvolto in una scommessa sulla velocità di due muli, con conseguenze diplomatiche inattese."],time:[.2,.7],xp:2}
+ ,{id:"disguise",family:"travestimento",w:3,kind:"significant",texts:["per sfuggire a un gruppo di inseguitori indossò gli abiti di un frate, con risultati poco convincenti.","venne scambiato per un giullare e costretto a improvvisare una ballata davanti al castellano.","si travestì da mercante per entrare in una città assediata, ma il cavallo lo tradì nitrendo al momento peggiore.","fu creduto un ambasciatore straniero e ricevette un'accoglienza fin troppo solenne."],time:[.2,.8],xp:3}
+ ,{id:"legal",family:"giustizia",w:3,kind:"significant",texts:["venne chiamato a testimoniare in una disputa fra due mugnai che si accusavano di stregoneria.","ricevette da un giudice l'incarico di custodire un prigioniero che sosteneva di essere un principe scomparso.","fu accusato di aver danneggiato un ponte che non aveva mai attraversato.","si trovò a dirimere una contesa per il possesso di un asino testardo."],time:[.2,.8],xp:3}
+ ,{id:"ship",family:"viaggio per mare",w:2,kind:"rare",texts:["si imbarcò su una nave mercantile e affrontò una traversata funestata da venti contrari.","un pescatore lo condusse su un'isola dove le rovine sembravano più recenti degli abitanti.","vide una nave senza equipaggio navigare controcorrente al largo della costa."],time:[.5,1.3],xp:4}
+ ,{id:"siege",family:"guerra e assedio",w:3,kind:"significant",texts:["giunse presso una città stretta d'assedio e aiutò alcuni abitanti a fuggire attraverso un condotto.","si trovò fra due eserciti che lo scambiarono entrambi per un messaggero nemico.","un capitano gli chiese di consegnare una lettera oltre le linee avversarie.","assistette alla resa di una fortezza, il cui signore negoziò la libertà in cambio di dodici falconi."],time:[.3,1],xp:4}
+ ,{id:"scholar",family:"sapienza",w:3,kind:"ordinary",texts:["incontrò un astrologo che gli predisse una gloria immensa, purché evitasse le oche.","incontrò un copista che gli chiese di recuperare un manoscritto finito nelle mani di un ladrone.","trascorse una sera discutendo con un maestro di Parigi, senza comprendere quasi nulla.","un inventore gli mostrò un congegno destinato a volare, che riuscì soltanto a cadere con grande eleganza."],time:[.2,.8],xp:2}
+ ,{id:"wedding",family:"nozze e alleanze",w:3,kind:"significant",texts:["partecipò a nozze nobiliari durante le quali due famiglie rivali si riconciliarono solo per il tempo del banchetto.","fu scelto come testimone di un matrimonio improvviso fra persone che non si erano mai viste.","scortò una sposa verso il castello del futuro marito, ma la carovana seguì la strada sbagliata."],time:[.3,.9],xp:3}
+ ,{id:"rival",family:"rivalità",w:3,kind:"significant",texts:["si imbatté in un vecchio rivale, il quale sosteneva che il loro ultimo duello non fosse mai terminato.","un cavaliere si attribuì un'impresa compiuta da lui e ne nacque una disputa pubblica.","un rivale gli inviò un guanto macchiato d'inchiostro e una sfida scritta in pessima calligrafia."],time:[.2,.7],xp:3}
+ ,{id:"rescue",family:"salvataggio",w:3,kind:"significant",texts:["trasse un viandante da un pozzo, scoprendo che vi si era calato volontariamente per recuperare una pentola.","salvò un falconiere caduto da un albero e ricevette in dono un falco assai scontroso.","aiutò una famiglia a lasciare un villaggio minacciato da una banda armata."],time:[.2,.8],xp:3}
+ ,{id:"dream",family:"sogno e presagio",w:2,kind:"rare",texts:["sognò una corona sospesa sopra un lago e si svegliò con una piuma d'oca in bocca.","udì in sogno una voce che gli ordinava di non fidarsi del prossimo oste.","si destò convinto di aver combattuto per sette anni, benché fosse trascorsa una sola notte."],time:[.2,.6],xp:3}
+ ,{id:"festival",family:"festa popolare",w:3,kind:"ordinary",texts:["si fermò a una festa di villaggio e venne eletto re del maggio senza averne compreso le regole.","assistette a una gara di maschere e fu premiato per il travestimento che non indossava.","una compagnia di saltimbanchi lo convinse a partecipare a uno spettacolo di marionette."],time:[.2,.7],xp:2}
+ ,{id:"tax",family:"tasse e pedaggi",w:3,kind:"ordinary",texts:["si vide imporre da un gabelliere un pedaggio per attraversare un ponte che non esisteva più.","fu fermato da esattori che pretendevano una tassa sul rumore delle armi.","ricevette da un signorotto locale la richiesta di un tributo per ogni notte trascorsa sotto il suo cielo."],time:[.2,.6],xp:2}
+
+
+ ,{id:"abbey",family:"vita monastica",w:3,kind:"ordinary",texts:["fu ospitato da un abate che gli chiese di recuperare una campana rubata.","trascorse una notte in uno scriptorium, dove un monaco copiava un libro che sembrava cambiare da solo.","venne scambiato per un visitatore importante e invitato a presiedere il capitolo dei monaci."],time:[.2,.8],xp:2}
+ ,{id:"ferry",family:"guado e traghetto",w:3,kind:"ordinary",texts:["dovette contrattare a lungo con un traghettatore che accettava soltanto pagamenti in formaggio.","attraversò un fiume su una barca guidata da una donna che conosceva ogni segreto della regione.","aiutò a riparare un traghetto danneggiato dalla piena e ascoltò in cambio una storia inquietante."],time:[.2,.8],xp:2}
+ ,{id:"healer",family:"guarigione",w:3,kind:"significant",texts:["fu curato da una guaritrice che gli prescrisse riposo, brodo e assoluto divieto di duellare.","scortò un cerusico verso un castello dove un'intera famiglia era caduta ammalata.","ricevette un unguento portentoso, il cui odore riuscì a tenere lontani uomini e cavalli."],time:[.2,.8],xp:3}
+ ,{id:"herald",family:"araldi e messaggi",w:3,kind:"significant",texts:["un araldo gli consegnò una lettera destinata a un uomo morto da vent'anni.","fu incaricato di portare un messaggio urgente, ma il sigillo si staccò prima che potesse leggerlo.","incontrò due messaggeri che recavano ordini opposti e pretendevano entrambi la precedenza."],time:[.2,.7],xp:3}
+ ,{id:"inheritance",family:"eredità",w:2,kind:"significant",texts:["venne convocato per testimoniare su un'eredità contesa fra sette cugini e un pappagallo.","un vecchio cavaliere gli lasciò in eredità una mula, tre debiti e una mappa incompleta.","scoprì di essere stato nominato, per errore, erede di un mulino lontano."],time:[.2,.8],xp:3}
+ ,{id:"masquerade",family:"mascherata",w:3,kind:"significant",texts:["partecipò a una festa in maschera e confidò un segreto alla persona sbagliata.","fu scambiato per il promesso sposo durante una celebrazione notturna.","inseguì una figura mascherata che conosceva il suo nome e sapeva dove avrebbe dormito."],time:[.2,.8],xp:3}
+ ,{id:"bridge",family:"ponte conteso",w:3,kind:"significant",texts:["trovò un ponte presidiato da due guardie che appartenevano a eserciti nemici ma pretendevano lo stesso pedaggio.","aiutò gli abitanti a ricostruire un ponte crollato e ricevette in cambio un'antica promessa di ospitalità.","si trovò arbitro di una contesa fra un barone e un villaggio per il diritto di attraversare il fiume."],time:[.2,.9],xp:3}
+ ,{id:"falcon",family:"falconeria",w:3,kind:"ordinary",texts:["un falconiere gli affidò un rapace indisciplinato per una giornata.","recuperò un falcone fuggito, ma il proprietario lo accusò di averlo addestrato alla ribellione.","assistette a una gara di falconeria interrotta dall'arrivo di uno stormo di oche."],time:[.2,.7],xp:2}
+ ,{id:"revel",family:"rivelazione",w:2,kind:"rare",texts:["scoprì che il vecchio mendicante incontrato giorni prima era un principe in incognito.","una persona che credeva morta gli mandò un messaggio attraverso un pellegrino.","un'antica profezia sembrò riferirsi proprio a lui, benché il testo fosse stato corretto da una mano recente."],time:[.2,.8],xp:4}
+ ,{id:"border",family:"frontiera",w:3,kind:"significant",texts:["attraversò una terra di confine dove ogni villaggio riconosceva un sovrano diverso.","fu fermato da una pattuglia che non sapeva se la guerra fosse già cominciata.","scortò una famiglia oltre il confine dopo che il loro signore aveva cambiato alleanza."],time:[.3,1],xp:3}
+ ,{id:"fool",family:"giullari",w:3,kind:"ordinary",texts:["un giullare lo convinse a scambiare per un giorno i rispettivi abiti.","ascoltò una satira di corte nella quale riconobbe, con scarso piacere, molti personaggi noti.","venne sfidato da un buffone a una gara di indovinelli e perse la propria cintura."],time:[.2,.7],xp:2}
+ ,{id:"storm",family:"tempesta",w:2,kind:"rare",texts:["una tempesta lo costrinse a rifugiarsi in una torre costiera, dove nessuno ricordava chi avesse acceso il fuoco.","un fulmine abbatté un albero e rivelò una cassa sepolta da tempo.","si perse nella brughiera durante una notte di vento e seguì una luce che sembrava precederlo."],time:[.3,1],xp:4}
+ ,{id:"debt",family:"debiti e favori",w:3,kind:"significant",texts:["un mercante gli ricordò un debito contratto da un uomo che portava il suo stesso nome.","un vecchio favore gli venne restituito nel momento meno opportuno.","fu costretto a scegliere se saldare il debito di un compagno o perdere un'occasione importante."],time:[.2,.8],xp:3}
+ ,{id:"embassy",family:"ambasceria",w:2,kind:"rare",texts:["accompagnò un'ambasceria straniera fino a una corte dove nessuno parlava la sua lingua.","venne incaricato di scortare un inviato che rifiutava di rivelare il proprio nome.","assistette a una trattativa di pace interrotta da una disputa sul protocollo e sulla grandezza dei cavalli."],time:[.3,1],xp:4}
+ ,{id:"festival2",family:"mercato e fiera",w:3,kind:"ordinary",texts:["si fermò a una fiera e scambiò una fibbia per una mappa che conduceva a un pollaio.","fu assunto per sorvegliare una bancarella e vendette per errore l'insegna del mercante.","incontrò una compagnia di saltimbanchi che sosteneva di aver attraversato il regno in un solo giorno."],time:[.2,.8],xp:2}
+ ,{id:"oath",family:"giuramento",w:2,kind:"significant",texts:["fu chiamato a testimoniare su un giuramento pronunciato davanti a una fonte sacra.","un cavaliere gli chiese di custodire un segreto fino al ritorno di una persona scomparsa.","assistette a una promessa solenne che avrebbe potuto mettere in pericolo due casate."],time:[.2,.8],xp:3}
+ ,{id:"shipwreck",family:"naufragio",w:1.5,kind:"rare",texts:["aiutò i superstiti di una nave naufragata a raggiungere un villaggio sulla costa.","trovò sulla spiaggia una cassa con il sigillo di una città che non esisteva sulle carte.","un marinaio scampato al naufragio gli affidò una notizia che avrebbe potuto provocare una guerra."],time:[.4,1.2],xp:5}
+ ,{id:"pilfer",family:"furto",w:3,kind:"significant",texts:["si accorse che qualcuno gli aveva sottratto uno stivale, lasciando al suo posto una lettera d'amore.","inseguì un ladro che restituì spontaneamente il bottino pur di non essere interrogato.","fu accusato di aver rubato un oggetto che non aveva mai visto, ma che portava il suo stemma."],time:[.2,.8],xp:3}
+];
+const QUESTS=[
+ ["liberare la dama prigioniera nella torre","una torre oltre i Pirenei","dama prigioniera"],
+ ["ritrovare la reliquia perduta","un monastero abbandonato","reliquia"],
+ ["dare la caccia al mostro del guado","il guado di Roncisvalle","mostro"],
+ ["scoprire la sorte del cavaliere scomparso","le foreste di Borgogna","cavaliere scomparso"],
+ ["raggiungere il castello di Atlante","un castello che appare fra le montagne","castello incantato"],
+ ["recuperare un anello sottratto a una principessa","la strada per Saragozza","anello"]
+];
+
+// Incontri letterari e vicende legate alla località: frequenze moderate, con memoria anti-ripetizione.
+EVENTS.push({id:"literaryEncounter",family:"incontro cavalleresco",w:7,kind:"rare",texts:["incontrò una figura di cui aveva già udito cantare le imprese."],time:[.2,.9],xp:4,literaryEncounter:true});
+EVENTS.push({id:"localLore",family:"meraviglie dei luoghi",w:5,kind:"significant",texts:["si imbatté in una meraviglia del luogo."],time:[.2,.8],xp:3,localLore:true});
+const BEFFA_FAMILIES={
+ creature:["drago","dragone","orco","orchi","gigante","giganti","troll","mostro","mostri","viverna","viverne","basilisco","badalisco","grifone","chimera","serpente","serpenti","ippogrifo","orca","orche","leviatano","bestia","belva"],
+ magic:["mago","maga","maghi","strega","streghe","incantatore","incantatrice","fata","fate","sortilegio","incanto","incanti","maleficio","stregoneria","pozione","filtro","magia","magie","maledizione"],
+ warrior:["cavaliere","cavalieri","eroe","eroi","guerriero","guerrieri","paladino","paladini","soldato","soldati","moro","mori","saraceno","saraceni","campione","campioni","armigero","duellante"],
+ dame:["dama","dame","donzella","donzelle","pulzella","pulzelle","donna","donne","femmina","femmine","castellana","castellane","signora","signore","principessa","principesse","regina","regine","fanciulla","fanciulle"],
+ wild:["selva","selve","bosco","boschi","foresta","foreste","montagna","montagne","collina","colline","valle","valli","palude","paludi","deserto","deserti","grotta","grotte","fiume","fiumi","crocevia","sentiero","sentieri"],
+ stronghold:["castello","castelli","rocca","rocche","torre","torri","ponte","ponti","fortezza","fortezze","monastero","monasteri","citta","villaggio","villaggi","palazzo","palazzi","prigione","prigioni"],
+ weapon:["spada","spade","brando","brandi","lama","lame","lancia","lance","scudo","scudi","arco","archi","freccia","frecce","arma","armi","duello","duelli","battaglia","battaglie","assalto","ferita","ferite"],
+ travel:["cammino","viaggio","viaggi","strada","strade","sentiero","sentieri","crocevia","pellegrinaggio","fuga","fughe","inseguimento","smarrimento","rotta","itinerario"],
+ love:["amore","amori","bacio","baci","amante","amanti","gelosia","geloso","gelosa","tradimento","tradimenti","nozze","promessa","promesse","rivalita","passione","abbandono","innamorato","innamorata"],
+ misfortune:["disgrazia","disgrazie","beffa","beffe","sventura","sventure","vergogna","scherno","perdita","perdite","rovina","sciagura","sciagure","sfortuna","umiliazione","umiliazioni"],
+ body:["braccio","braccia","mano","mani","gamba","gambe","occhio","occhi","ferita","ferite","sangue","mutilato","mutilazione"]
+};
+const BEFFA_LABELS={creature:"mostri e creature",magic:"magia e incanti",warrior:"cavalieri e guerrieri",dame:"dame e personaggi",wild:"luoghi selvaggi",stronghold:"castelli e costruzioni",weapon:"armi e combattimenti",travel:"viaggi e cammini",love:"amore e relazioni",misfortune:"sventura e umiliazione",body:"corpo e ferite"};
+let S=null,timer=null,lastTick=Date.now(),paused=false;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function normalizePoem(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ").replace(/[^a-z0-9\s/]/g," ");}
+function analyzePoem(text){
+ const words=normalizePoem(text).replace(/\//g," ").split(/\s+/).filter(Boolean),found=[];
+ for(const [key,terms] of Object.entries(BEFFA_FAMILIES)){
+  const hits=words.filter(w=>terms.some(term=>w===term||(term.length>5&&w.startsWith(term.slice(0,-1))&&w.length>=term.length-1))).length;
+  for(let i=0;i<Math.min(3,hits);i++)found.push(key);
+ }
+ return found;
+}
+function poemPreview(){
+ const text=$("poemText").value,verses=text.split("/").map(x=>x.trim()).filter(Boolean),tags=analyzePoem(text);
+ $("poemCount").textContent=`${verses.length} versi · ${text.length}/1200 caratteri`;
+ $("poemPreview").textContent=tags.length?"La Fortuna riconosce: "+Array.from(new Set(tags)).map(t=>BEFFA_LABELS[t]).join(", ")+".":"Nessuna famiglia precisa riconosciuta: la Fortuna interpreterà comunque il componimento nel suo insieme.";
+}
+function chooseBeffaTag(tags){
+ if(!tags.length)return "general";
+ const recent=(S.beffaMemory||[]).slice(0,4).map(x=>x.tag);
+ const fresh=tags.filter(t=>!recent.includes(t));
+ return pick(fresh.length?fresh:tags);
+}
+function addBeffaQuest(tag,cost){
+ const goals={creature:["dare la caccia alla creatura apparsa lungo il cammino","la tana della creatura"],magic:["sciogliere l'incanto che grava sul viaggio","l'origine del sortilegio"],warrior:["affrontare il campione che gli ha sbarrato la strada","il luogo della sfida"],dame:["rimediare al torto arrecato a una dama","la corte della dama"],wild:["trovare una via d'uscita dalla regione insidiosa","un passaggio sicuro"],stronghold:["raggiungere la fortezza e chiarire il mistero","la fortezza"],weapon:["recuperare l'arma perduta o riscattare il proprio onore","l'arma o il luogo della contesa"],travel:["ritrovare la strada smarrita e comprenderne il segreto","la via perduta"],love:["sciogliere una rivalità nata per amore","la persona contesa"],misfortune:["rimediare alla beffa che ha turbato il suo cammino","l'origine della beffa"],body:["cercare un rimedio alle ferite e alle loro conseguenze","un guaritore o un luogo di cura"],general:["scoprire chi abbia messo in moto questa singolare vicenda","la causa dell'accaduto"]};
+ const g=goals[tag]||goals.general;
+ S.quest={title:g[0],target:g[1],goal:"vicenda nata da una beffa poetica",progress:0,started:S.day,events:0,fromBeffa:true};
+ addHero(`Una nuova vicenda prese forma dalla beffa del cantore: ${g[0]}.`);
+}
+function arcOpen(){return (S.majorArcs||[]).filter(a=>a.status!=="conclusa");}
+function arcById(id){return (S.majorArcs||[]).find(a=>a.id===id);}
+function arcTitle(tag){
+ const titles={creature:["Il patto del mostro","La bestia che conosceva il suo nome","L'ombra sopra le contrade"],magic:["Il sortilegio incompiuto","La promessa dell'incantatore","Il prezzo della meraviglia"],warrior:["La sfida del campione","Il nemico sotto l'elmo","L'onore conteso"],dame:["Il cuore e la spada","La dama delle due promesse","Il giuramento infranto"],love:["Il cuore e la spada","La dama delle due promesse","Il giuramento infranto"],wild:["La selva senza ritorno","Il segreto della terra errante","La strada che mutò destino"],stronghold:["Il mistero della rocca","Le porte del castello muto","La signoria contesa"],weapon:["La reliquia perduta","La spada senza padrone","Il prezzo dell'onore"],travel:["La via smarrita","Il cammino delle ombre","La meta oltre la nebbia"],misfortune:["La beffa che non finiva","Il debito della Fortuna","La ruota della mala sorte"],body:["La ferita del destino","Il prezzo della vittoria","La prova del corpo"],general:["La trama inattesa","Il filo della Fortuna","Una storia senza nome"]};
+ return pick(titles[tag]||titles.general);
+}
+function arcCategory(tag){return ["dame","love"].includes(tag)?"personaggi":["creature","magic","warrior","body"].includes(tag)?"personale":["wild","stronghold","travel"].includes(tag)?"mondo":"personale";}
+function createMajorArc(tag,cost,poem,eventText="",questTitle=""){
+ const open=arcOpen();
+ if(open.length>=5){
+  const active=arcById(S.foregroundArcId)||open.find(a=>a.status==="attiva")||pick(open);
+  for(const a of open)if(a.id!==active.id&&a.status==="attiva")a.status="sospesa";
+  active.status="attiva";S.foregroundArcId=active.id;
+  active.pressure=(active.pressure||0)+1;active.hooks=(active.hooks||[]).slice(0,2);active.lastActivity=S.day;
+  active.facts.push("Una nuova beffa poetica ha aggravato la situazione.");active.facts=active.facts.slice(-5);
+  addHero(`La nuova beffa non generò una vicenda indipendente: aggravò invece «${active.title}», che tornò a pesare sul destino del cavaliere.`);
+  return;
+ }
+ for(const a of open)if(a.status==="attiva")a.status="sospesa";
+ S.arcSerial=(S.arcSerial||0)+1;
+ let name=arcTitle(tag),attempts=0;
+ while(attempts<8&&[...(S.majorArcs||[]).map(x=>x.title),...(S.milestones||[]).map(x=>x.title)].includes(name)){name=arcTitle(tag);attempts++;}
+ const relevant=(S.people||[]).filter(x=>["dame","love"].includes(tag)?/amore|amante|dama|compagno|amico/i.test((x.relation||"")+" "+(x.role||"")):false).slice(0,2);
+ const tagFacts={creature:"Una creatura o una forza ostile è entrata nella vita del cavaliere.",magic:"Un incanto, un segreto o un patto ha alterato il corso del viaggio.",warrior:"Un avversario ha legato il proprio destino a quello del cavaliere.",dame:"Un rapporto, una promessa o una contesa sentimentale è diventata decisiva.",love:"Un rapporto, una promessa o una contesa sentimentale è diventata decisiva.",wild:"Un luogo o una regione nasconde un pericolo che non si esaurirà in un solo incontro.",stronghold:"Una rocca o una corte è diventata il centro di una contesa.",weapon:"Un oggetto, un'arma o una perdita ha assunto un valore che supera il suo uso materiale.",travel:"Una deviazione ha aperto una strada dagli esiti incerti.",misfortune:"La beffa ha messo in moto una catena di conseguenze.",body:"Una ferita o una prova fisica minaccia di cambiare la vita del cavaliere.",general:"Un fatto inatteso ha aperto una questione destinata a durare."};
+ const incident=String(eventText||"").trim();
+ const arc={id:"arc_"+S.arcSerial,title:name,origin:{day:S.day,cost,tag,poem:String(poem||"").slice(0,1200),event:incident.slice(0,700),questTitle:String(questTitle||"").slice(0,180)},category:arcCategory(tag),status:"attiva",core:incident||tagFacts[tag]||tagFacts.general,protagonists:relevant.map(x=>x.name),places:[S.location],facts:[tagFacts[tag]||tagFacts.general,...(incident?[incident]:[])].slice(-5),hooks:["La causa dell'accaduto potrebbe riemergere da una voce o da un incontro.","Una scelta o una perdita potrebbe cambiare il rapporto fra i coinvolti."],progress:0,pressure:0,started:S.day,lastActivity:S.day,lastAbstractUpdate:S.day,nextEventDay:S.day+rand(1.5,3.2),lastEventDay:-99,recentDevelopments:[],importance:cost===500?3:2};
+ S.majorArcs.push(arc);S.foregroundArcId=arc.id;
+ addHero(`Prese forma una grande vicenda: «${name}». ${arc.core}`);
+ addWorld(`Una nuova vicenda si è legata al destino di ${S.hero.name}: «${name}».`);
+}
+function arcAbstractUpdate(a){
+ if(S.day-(a.lastAbstractUpdate||a.lastActivity)<4||Math.random()>.035)return "";
+ const updates=["Nel frattempo, una voce ha raggiunto persone lontane: la questione non è stata dimenticata.","Qualcuno ha agito nell'ombra, modificando un poco gli equilibri della vicenda.","Il tempo ha reso più urgente una delle questioni rimaste in sospeso.","Una traccia si è fatta più tenue, ma non è scomparsa."];
+ const u=pick(updates);a.facts.push(u);a.facts=a.facts.slice(-5);a.lastAbstractUpdate=S.day;return u;
+}
+function chooseArcToResurface(){
+ const suspended=arcOpen().filter(a=>a.status==="sospesa"&&S.day-(a.lastActivity||a.started)>2.5);
+ if(!suspended.length)return null;
+ const weights=suspended.map(a=>({a,w:Math.min(5,1+(S.day-a.lastActivity)/8)+(a.importance||1)*.7+Math.min(2,a.pressure||0)}));
+ let total=weights.reduce((n,x)=>n+x.w,0),r=Math.random()*total;
+ for(const x of weights){r-=x.w;if(r<=0)return x.a;}return weights[weights.length-1].a;
+}
+function arcDevelopment(a){
+ const tag=a.origin.tag,hero=S.hero.name,other=a.protagonists[0]||pick(["un messaggero sconosciuto","un antico rivale","una dama velata","un cavaliere errante"]);
+ const developments={
+  creature:[`Giunse notizia che la creatura era stata veduta oltre le montagne, e che non aveva dimenticato ${hero}.`,`Un viandante raccontò di aver trovato tracce della bestia: qualcuno la proteggeva o la guidava.`,`La creatura lasciò un segno inequivocabile, costringendo ${hero} a riconoscere che la minaccia era tutt'altro che svanita.`],
+  magic:[`Un viandante recò una notizia sull'incanto: il suo effetto si era propagato ben oltre il luogo dell'incontro.`,`Una figura esperta di magia riconobbe il segno del sortilegio e indicò un prezzo inatteso per spezzarlo.`,`Il mistero si chiarì solo in parte: qualcuno aveva interesse a mantenere vivo l'incanto.`],
+  warrior:[`${other} fece giungere una nuova sfida, ma questa volta la contesa coinvolgeva anche l'onore di altri cavalieri.`,`Un testimone rivelò che l'avversario aveva agito per una ragione meno semplice dell'orgoglio.`,`La rivalità divenne pubblica: corti e compagni cominciarono a prendere posizione.`],
+  dame:[`Una lettera o una voce riportò ${other} nella memoria del cavaliere: la vicenda non era finita.`,`Un intermediario riferì che ${other} aveva preso una decisione che cambiava i rapporti fra i coinvolti.`,`La questione sentimentale divenne pubblica e impose una scelta dolorosa.`],
+  love:[`Una lettera o una voce riportò ${other} nella memoria del cavaliere: la vicenda non era finita.`,`Un intermediario riferì che ${other} aveva preso una decisione che cambiava i rapporti fra i coinvolti.`,`La questione sentimentale divenne pubblica e impose una scelta dolorosa.`],
+  wild:[`Un cartografo raccontò che la regione aveva mutato aspetto e che un passaggio prima invisibile era comparso.`,`Una carovana portò notizie di sparizioni e di un insediamento che non figurava sulle carte.`,`Il luogo rivelò il proprio segreto e costrinse ${hero} a scegliere se affrontarlo o lasciarlo alle spalle.`],
+  stronghold:[`Dalla rocca giunse un messaggero con una richiesta che contraddiceva le prime notizie.`,`Una casata rivale avanzò pretese sulla fortezza e cercò l'appoggio del cavaliere.`,`Il destino della rocca fu deciso da un assedio, un patto o un tradimento.`],
+  weapon:[`La perdita tornò alla luce: qualcuno sosteneva di aver visto l'oggetto in mani inattese.`,`Una traccia condusse a un mercante che conosceva la storia dell'oggetto e il suo vero valore.`,`Si scoprì che l'oggetto era ormai legato a una contesa più grande della sua semplice restituzione.`],
+  travel:[`Una notizia raggiunse il cavaliere anche lontano dal luogo della deviazione: la strada aveva lasciato conseguenze.`,`Un pellegrino indicò un passaggio che avrebbe potuto chiarire il mistero del viaggio.`,`La via smarrita condusse a una verità inattesa, ma non senza un prezzo.`],
+  misfortune:[`La beffa generò un'eco: una persona coinvolta cercò il cavaliere per chiedere conto dell'accaduto.`,`Una conseguenza che sembrava trascurabile si rivelò più grave del previsto.`,`La Fortuna presentò il conto: il cavaliere dovette affrontare pubblicamente ciò che aveva cercato di lasciarsi alle spalle.`],
+  body:[`La ferita tornò a farsi sentire durante una prova e un guaritore propose un rimedio incerto.`,`Un antico conoscitore delle arti mediche offrì aiuto, ma chiese in cambio un servizio rischioso.`,`La prova impose una scelta: accettare un limite permanente o affrontare un ultimo rischio.`],
+  general:[`Una voce raccolta lungo la strada dimostrò che l'accaduto aveva coinvolto persone lontane.`,`Un nuovo personaggio portò una versione diversa dei fatti e mise in dubbio ciò che il cavaliere credeva di sapere.`,`La questione giunse a un punto in cui non era più possibile restare neutrali.`]
+ };
+ const options=developments[tag]||developments.general;
+ const recent=Array.isArray(a.recentDevelopments)?a.recentDevelopments:[];
+ // Evita di ripetere gli ultimi due sviluppi della stessa vicenda.
+ let available=options.filter(x=>!recent.includes(x));
+ if(!available.length)available=options.filter(x=>x!==recent[recent.length-1]);
+ const chosen=pick(available.length?available:options);
+ a.recentDevelopments=[...recent,chosen].slice(-2);
+ return chosen;
+}
+function concludeMajorArc(a){
+ const outcomes=["trionfo","tragedia","rovesciamento","trasformazione","esito ambiguo"],weights=a.origin.cost===500?[1.2,1.3,1.2,1,1.2]:[1.5,1,1.2,.9,1.3];
+ let r=Math.random()*weights.reduce((x,y)=>x+y,0),outcome=outcomes[0];for(let i=0;i<outcomes.length;i++){r-=weights[i];if(r<=0){outcome=outcomes[i];break;}}
+ const h=S.hero.name,personName=a.protagonists[0]||pick(["un antico rivale","una dama di corte","un compagno d'armi"]);
+ const endings={
+  "trionfo":`Dopo prove e rovesci, ${h} ebbe la meglio: la minaccia fu vinta e il suo nome acquistò nuovo peso.`,
+  "tragedia":`La vicenda si chiuse nel dolore: ${h} perse qualcosa che non avrebbe potuto riavere, e il ricordo ne avrebbe accompagnato il cammino.`,
+  "rovesciamento":`La verità emerse quando ormai era tardi: ciò che ${h} aveva creduto giusto si rivelò fondato su un inganno.`,
+  "trasformazione":`${h} uscì dalla vicenda mutato: un patto, una rinuncia o una scelta lo rese diverso agli occhi del mondo e di sé stesso.`,
+  "esito ambiguo":`${h} ottenne una parte di ciò che cercava, ma il prezzo e le conseguenze lasciarono un'ombra sull'esito.`
+ };
+ let consequence=endings[outcome];
+ if(outcome==="trionfo"){
+  S.hero.fame=Math.min(125,S.hero.fame+5);S.hero.xp+=12;
+  const relic=drawObject("gioielli");
+  if(addObject(relic))consequence+=` In ricordo del trionfo, ${h} conservò ${relic.toLowerCase()}.`;
+ }
+ if(outcome==="tragedia"){
+  S.hero.fame=Math.max(0,S.hero.fame-3);
+  if(S.companions.length&&Math.random()<.65){const lost=S.companions.pop();const p=S.people.find(x=>x.name===lost);if(p){p.relation="compagno perduto";p.memory="La vicenda maggiore si concluse con una separazione definitiva.";}consequence+=` ${lost} non tornò più al seguito.`;}
+  else if(S.objects.length>3){const lost=loseObject("important");consequence+=` Fra le perdite vi fu anche ${lost.toLowerCase()}, che non fu mai ritrovato.`;}
+ }
+ if(outcome==="rovesciamento"){
+  S.hero.fame=Math.max(0,S.hero.fame-2);
+  const witness=S.people.find(x=>/amico|compagno|alleato/i.test(x.relation||""));
+  if(witness){witness.relation="fiducia compromessa";witness.memory="La vicenda rivelò una verità che incrinò il rapporto con il cavaliere.";consequence+=` Anche il rapporto con ${witness.name} ne uscì incrinato.`;}
+ }
+ if(outcome==="trasformazione"){
+  const trait=pick(TRAITS);S.hero.traits[trait]=Math.min(95,S.hero.traits[trait]+5);
+  consequence+=` Da allora ${h} mostrò maggiore ${trait.toLowerCase()}.`;
+ }
+ if(outcome==="esito ambiguo"){S.hero.fame=Math.max(0,S.hero.fame+1);S.worldNote="Una vicenda si è conclusa senza cancellare tutti i suoi interrogativi.";}
+ if(a.origin.cost===500&&outcome==="tragedia"&&Math.random()<.35){const injury=inflictPermanentInjury();consequence+=" "+injury;}
+ a.status="conclusa";a.ending=outcome;a.conclusionDay=S.day;a.lastActivity=S.day;a.conclusionText=consequence;
+ const milestone={id:"milestone_"+a.id,title:a.title,day:S.day,outcome,summary:consequence,category:a.category,originCost:a.origin.cost,characters:(a.protagonists||[]).slice(),location:S.location,arcId:a.id};
+ S.milestones.unshift(milestone);
+ S.foregroundArcId=null;
+ addHero(`PIETRA MILIARE — ${a.title}: ${consequence}`);addWorld(`Si è conclusa una vicenda che ha segnato la vita di ${h}: «${a.title}».`);
+}
+function advanceMajorArcs(){
+ S.majorArcs=S.majorArcs||[];S.milestones=S.milestones||[];S.arcChecks=(S.arcChecks||0)+1;
+ // Le vicende sospese possono cambiare lentamente, senza simulare la vita di ogni personaggio.
+ for(const a of arcOpen().filter(x=>x.status==="sospesa"))arcAbstractUpdate(a);
+ let active=arcById(S.foregroundArcId);
+ if(!active||active.status!=="attiva"){
+  S.arcEventCooldown=Math.max(0,(S.arcEventCooldown||0)-1);
+  const resurfacing=S.arcEventCooldown===0?chooseArcToResurface():null;
+  if(resurfacing&&Math.random()<.16){for(const a of arcOpen())if(a.status==="attiva")a.status="sospesa";resurfacing.status="attiva";S.foregroundArcId=resurfacing.id;resurfacing.lastActivity=S.day;resurfacing.nextEventDay=S.day+rand(.8,1.8);S.arcEventCooldown=3;addHero(`Una vicenda riaffiorò inaspettatamente: «${resurfacing.title}». Anche lontano dai luoghi d'origine, il passato raggiunse il cavaliere.`);return ` Una vecchia vicenda tornò a farsi sentire: «${resurfacing.title}».`;}
+  return "";
+ }
+ if(S.day<(active.nextEventDay||0)||Math.random()>.19)return "";
+ const text=arcDevelopment(active);active.progress++;active.lastActivity=S.day;active.lastEventDay=S.day;active.places=Array.from(new Set([...(active.places||[]),S.location])).slice(-5);active.facts.push(text);active.facts=active.facts.slice(-5);active.nextEventDay=S.day+rand(1.3,3.8);
+ addHero(`La vicenda «${active.title}» proseguì: ${text}`);
+ if(active.progress>=3&&(active.progress>=5||Math.random()<.34)){concludeMajorArc(active);return ` ${text} La vicenda raggiunse il proprio esito: ${active.conclusionText}`;}
+ return ` La vicenda «${active.title}» proseguì: ${text}`;
+}
+function renderArcs(){
+ const list=$('arcList'),mil=$('milestoneList');if(!list||!mil||!S)return;
+ const open=arcOpen();$('arcCount').textContent=`${open.length} / 5`;
+ list.innerHTML=open.length?open.map(a=>`<div class="arc-card"><div class="arc-meta">${a.status==='attiva'?'In primo piano':'Sospesa'} · ${a.category} · nata da ${a.origin.cost} PB · ${dateLabel(a.started)}</div><h3>${esc(a.title)}</h3><p>${esc(a.core)}</p><p class="small"><strong>Situazione:</strong> ${esc((a.facts||[]).slice(-2).join(' '))}</p><p class="small"><strong>Personaggi:</strong> ${esc((a.protagonists||[]).join(', ')||'Ancora nessuno di nome') } · <strong>Luoghi:</strong> ${esc((a.places||[]).join(', '))}</p></div>`).join(''):'<p class="empty">Nessuna grande vicenda è ancora in corso. Le avventure minori continuano a riempire il cammino.</p>';
+ mil.innerHTML=(S.milestones||[]).length?S.milestones.map(m=>`<div class="milestone"><div class="arc-meta">${dateLabel(m.day)} · ${esc(m.outcome)} · ${m.originCost} PB</div><h3>${esc(m.title)}</h3><p>${esc(m.summary)}</p><div class="small">${esc((m.characters||[]).join(', ')||'Vicenda personale')} · ${esc(m.location||'')}</div></div>`).join(''):'<p class="empty">Le pietre miliari devono ancora essere scritte.</p>';
+}
+const OBJECT_CATALOG={
+ reliquie:["Un reliquiario d'argento", "Una scheggia della Vera Croce", "Un medaglione con l'effigie di un santo", "Un frammento d'osso custodito in una teca", "Una piccola ampolla d'acqua benedetta", "Un sigillo di ceralacca consacrato", "Una croce d'avorio", "Un rosario di granati", "Una pisside finemente cesellata", "Una reliquia di provenienza incerta"],
+ armi:["Una daga damascata", "Una lancia dalla punta brunita", "Un pugnale ricurvo", "Un arco di tasso", "Una faretra di cuoio", "Una mazza ferrata", "Un'ascia da guerra", "Un coltello da caccia", "Una spada corta saracena", "Un dardo da balestra", "Un falcetto affilato", "Una lama spezzata con un motto inciso"],
+ armature:["Un elmo con cimiero di grifone", "Un paio di guanti d'arme", "Un usbergo di maglia fine", "Un gambale di ferro", "Un piccolo scudo dipinto", "Una celata ammaccata", "Una cotta di maglia leggera", "Un parabraccio di cuoio", "Una rotella con stemma sbiadito", "Un cinturone borchiato"],
+ viaggio:["Una bussola senza ago", "Una mappa delle strade imperiali", "Una carta nautica macchiata", "Un astrolabio da viaggio", "Un paio di speroni d'argento", "Una borraccia di rame", "Un paio di guanti da falconiere", "Una lanterna pieghevole", "Un piccolo specchio da viaggio", "Un bastone ferrato", "Una bisaccia ricamata", "Un mazzo di carte consunte"],
+ scritti:["Una pergamena indecifrabile", "Un libro d'ore miniato", "Un quaderno di appunti alchemici", "Una lettera mai spedita", "Un frammento di cronaca in latino", "Una poesia d'amore anonima", "Una mappa stellare", "Un contratto sigillato", "Un codice miniato in caratteri sconosciuti", "Un foglio con una profezia incompleta"],
+ gioielli:["Un anello con una pietra verde", "Una fibbia d'argento", "Un bracciale d'ambra", "Una spilla a forma di falco", "Un pendente di corallo", "Una collana di perle scure", "Un anello nuziale senza nome", "Un fermaglio d'oro", "Un cameo romano", "Un orecchino di granato"],
+ vestiario:["Un mantello color porpora", "Una cintura di seta", "Un cappuccio foderato di pelliccia", "Un paio di calzari orientali", "Una tunica ricamata", "Un cappello piumato", "Un velo azzurro", "Un paio di stivali di cuoio morbido", "Una fascia con colori araldici", "Un guanto profumato"],
+ strumenti:["Un liuto dalle corde nuove", "Un flauto d'osso", "Un corno da caccia", "Una piccola cetra", "Un astuccio di penne e inchiostro", "Un compasso d'ottone", "Una lente da lettura", "Un set di dadi d'avorio", "Una bilancia da speziale", "Un martelletto da orafo"],
+ curiosita:["Una piuma che non brucia", "Un anello tiepido al tatto", "Una chiave senza serratura", "Un dado d'avorio che rotola da solo", "Una moneta di un regno scomparso", "Una pietra che cambia colore al tramonto", "Una conchiglia che sussurra il mare", "Una candela che arde sott'acqua", "Un piccolo automa a forma di cavallo", "Una sfera di vetro piena di nebbia", "Un osso inciso con rune", "Una rosa che non appassisce"],
+ quotidiani:["Un cucchiaio d'ottone", "Un pettine d'osso", "Un acciarino", "Un coltellino da tavola", "Una fiaschetta di liquore speziato", "Un sacchetto di castagne secche", "Un pezzo di sapone profumato", "Un fazzoletto ricamato", "Un piccolo mortaio", "Una scatola di fiammiferi d'esca", "Un nastro azzurro", "Una fibbia di rame"],
+ bizzarri:["Un elmo piumato fuori misura", "Un calzare di seta spaiato", "Un cucchiaio cerimoniale", "Una medaglia per meriti gastronomici", "Un ritratto assai somigliante di uno sconosciuto", "Un fischietto che attira le oche", "Una corona di latta", "Un guanto appartenuto a un gigante", "Un campanellino che suona senza motivo", "Una statuetta di un santo con tre mani"]
+};
+function drawObject(category="any"){
+ const groups=category==="any"?Object.keys(OBJECT_CATALOG):[category];
+ let pool=groups.flatMap(g=>OBJECT_CATALOG[g]||[]);
+ if(!pool.length)pool=Object.values(OBJECT_CATALOG).flat();
+ const owned=new Set(S.objects||[]),recent=new Set((S.objectMemory||[]).slice(0,14));
+ let choices=pool.filter(x=>!owned.has(x)&&!recent.has(x));
+ if(!choices.length)choices=pool.filter(x=>!owned.has(x));
+ if(!choices.length)choices=pool;
+ const item=pick(choices);
+ S.objectMemory=S.objectMemory||[];S.objectMemory.unshift(item);S.objectMemory=S.objectMemory.slice(0,30);
+ return item;
+}
+function loseObject(level){
+ const protectedItems=new Set(BOSSES.map(b=>b.reward));
+ const available=S.objects.filter(x=>!protectedItems.has(x));
+ const basic=["Spada d'arme","Armatura ammaccata","Un mantello di buona fattura"];
+ let pool=available.filter(x=>!basic.includes(x));
+ if(level==="important")pool=available.filter(x=>/spada|armatura|scudo|anello|reliquiario|mappa|chiave|pergamena|lancia|daga|elmo|usbergo|astrolabio|sigillo|medaglione|codice|reliquia|bracciale/i.test(x));
+ if(!pool.length&&level==="important")pool=available.slice();
+ if(!pool.length){const item=drawObject(level==="important"?"reliquie":"quotidiani");if(!S.objects.includes(item))S.objects.push(item);pool=[item];}
+ const lost=pick(pool);S.objects=S.objects.filter(x=>x!==lost);return lost;
+}
+function severStrongBond(){
+ const companions=S.companions||[];
+ if(companions.length){const name=pick(companions);S.companions=companions.filter(x=>x!==name);const p=S.people.find(x=>x.name===name);if(p){p.relation="legame spezzato definitivamente";p.memory="Un evento terribile ha reciso il legame con il cavaliere; non tornerà al suo seguito.";}return `Il legame con ${name} si spezzò per sempre: il compagno abbandonò il cavaliere e non tornerà.`;}
+ const candidates=(S.people||[]).filter(p=>p.relation&&(/amore|amante|compagno|alleanza|amico/i.test(p.relation))&&!/spezzato|perduto/i.test(p.relation));
+ if(candidates.length){const p=pick(candidates);p.relation="legame spezzato definitivamente";p.memory="La beffa ha reciso per sempre il rapporto con il cavaliere.";return `Il legame con ${p.name} si spezzò irrimediabilmente.`;}
+ return null;
+}
+function failCurrentQuest(reason){
+ if(!S.quest)return "";
+ const title=S.quest.title;S.questHistory=S.questHistory||[];S.questHistory.unshift({day:S.day,title,result:"fallì dopo una beffa della Fortuna"});S.questHistory=S.questHistory.slice(0,12);S.quest=null;
+ return ` L'impresa «${title}» fallì: ${reason}.`;
+}
+function inflictPermanentInjury(){
+ const limb=pick(["il braccio sinistro","il braccio destro","l'occhio sinistro","l'occhio destro"]);
+ S.hero.injuries=S.hero.injuries||[];S.hero.injuries.push(limb+" perduto definitivamente");S.hero.condition="Gravemente ferito";
+ return `In una prova terribile, ${S.hero.name} riportò una menomazione irreversibile: perse ${limb}. La ferita non potrà essere sanata.`;
+}
+function resolveBeffa(p){
+ const cost=p.cost||10,tag=chooseBeffaTag(p.tags||[]),h=S.hero,beffaQuestTitle=S.quest?.title||"";let text="";
+ const creature=pick(["un drago", "un gigante", "una viverna", "un orco armato di clava", "un mostro dalle molte teste", "un ippogrifo imbizzarrito"]);
+ const dame=pick(["una dama di nobile casato","una castellana orgogliosa","una principessa in viaggio","una misteriosa donzella"]);
+ const warrior=pick(["un cavaliere arrogante","un campione saraceno","un guerriero mascherato","un paladino in cerca di gloria"]);
+ if(cost===10){
+  if(tag==="dame"||tag==="love"){let n=pick(NAMES.filter(n=>!S.people.some(x=>x.name===n)));if(n){let q=person(n,"rivale in amore");q.relation="rivalità sentimentale";q.memory="La Fortuna lo ha messo in competizione amorosa con il cavaliere.";S.people.push(q);}text=`Un pettegolezzo galante mise ${h.name} in ridicolo davanti a ${dame}; un rivale in amore ne approfittò.`;}
+  else if(tag==="creature"||tag==="magic")text=`Una piccola creatura dispettosa, che sosteneva di essere parente di ${creature}, gli sottrasse il sonno e una notte intera.`;
+  else if(tag==="weapon"){const lost=loseObject("trivial");text=`Durante una sosta, ${h.name} smarrì ${lost.toLowerCase()}, con grande irritazione.`;}
+  else {h.fame=Math.max(0,h.fame-1);text=pick([`Un equivoco ridicolo fece credere che ${h.name} avesse promesso matrimonio a una vedova intraprendente.`,`Un oste lo scambiò per un debitore e gli servì una cena fredda in segno di protesta.`,`Un cantastorie compose una strofa poco lusinghiera sul suo modo di cavalcare.`]);}
+ } else if(cost===50){
+  if(tag==="creature"||tag==="warrior"||tag==="weapon"){text=`Sulla strada ${warrior} lo provocò, mentre ${creature} comparve a rendere la contesa assai più complicata.`;h.condition=h.condition==="In forma"?"Ferito":h.condition;h.fame=Math.max(0,h.fame-1);}
+  else if(tag==="dame"||tag==="love"){let n=pick(NAMES.filter(n=>!S.people.some(x=>x.name===n)));if(n){let q=person(n,"rivale in amore");q.relation="rivalità";q.memory="La Fortuna lo ha reso rivale del cavaliere in una contesa amorosa.";S.people.push(q);}text=`Una rivalità sentimentale turbò il cammino di ${h.name}: ${dame} rivolse le proprie attenzioni a un altro.`;}
+  else if(tag==="wild"||tag==="stronghold"||tag==="travel"){S.day+=.8;wanderToNextPlace();text=`Un sentiero ingannevole condusse ${h.name} fuori strada; perse tempo e dovette raggiungere una località diversa da quella prevista.`;}
+  else {const lost=loseObject("medium");text=`Nel disordine di una sosta precipitosa, ${h.name} smarrì ${lost.toLowerCase()}.`}
+ } else if(cost===100){
+  if(tag==="creature"||tag==="warrior"||tag==="weapon"){text=`Un incontro con ${creature} e ${warrior} costrinse ${h.name} a una ritirata disonorevole.`;h.condition="Gravemente ferito";h.fame=Math.max(0,h.fame-2);if(S.quest)S.quest.progress=Math.max(0,S.quest.progress-1);}
+  else if(tag==="magic"){text=`Un sortilegio avvolse ${h.name}: per qualche tempo ogni strada gli parve condurre lontano dalla meta.`;S.day+=1.2;if(S.quest)S.quest.progress=Math.max(0,S.quest.progress-1);}
+  else if(tag==="dame"||tag==="love"){text=`Una promessa d'amore venne fraintesa e ${h.name} si trovò coinvolto in una contesa che minaccia un legame importante.`;const q=S.people.find(x=>/amore|amante/i.test(x.relation||""));if(q)q.relation="rapporto compromesso";}
+  else {text=`Una deviazione inattesa trascinò ${h.name} in una vicenda pericolosa presso ${S.location}.`;wanderToNextPlace();S.day+=.8;}
+  if(!S.quest)addBeffaQuest(tag,cost);else addHero("La beffa rese più ardua l'impresa già in corso.");
+ } else if(cost===250){
+  if(S.quest)text+=failCurrentQuest("un ostacolo sorto dalla beffa rese impossibile proseguirla");
+  if(tag==="weapon"||tag==="warrior"||tag==="creature"){const lost=loseObject("important");text+=` ${h.name} perse definitivamente ${lost.toLowerCase()} dopo uno scontro rovinoso con ${creature}.`;h.condition="Gravemente ferito";}
+  else if(tag==="dame"||tag==="love"){const broken=severStrongBond();text+=broken?" "+broken:` Una grave calunnia compromise una relazione importante e la fama di ${h.name}.`;h.fame=Math.max(0,h.fame-5);}
+  else {text+=` Una grave sventura travolse il viaggio di ${h.name}: ${creature} devastò il suo accampamento e lo costrinse ad abbandonare una parte preziosa del cammino.`;const lost=loseObject("important");text+=` Perdette ${lost.toLowerCase()}.`;h.condition="Gravemente ferito";}
+  if(!text.trim())text=`Una vicenda decisiva precipitò in rovina.`;
+ } else {
+  const broken=severStrongBond();
+  if((tag==="dame"||tag==="love")&&broken){text=broken;}
+  else if(broken&&Math.random()<.35){text=broken;}
+  else{text=inflictPermanentInjury();}
+  if(S.quest)text+=failCurrentQuest("una conseguenza irreversibile rese impossibile continuare");
+ }
+ S.beffaMemory=S.beffaMemory||[];S.beffaMemory.unshift({tag,cost,day:S.day});S.beffaMemory=S.beffaMemory.slice(0,24);
+ if(cost>=100&&!S.quest&&cost<250&&Math.random()<.72)addBeffaQuest(tag,cost);
+ // Le spese più alte possono generare una vicenda maggiore: 250 PB la rendono probabile, 500 PB quasi eccezionale.
+ if(cost===250&&Math.random()<.85)createMajorArc(tag,cost,p.poem||"",text,beffaQuestTitle);
+ if(cost===500&&Math.random()<.97)createMajorArc(tag,cost,p.poem||"",text,beffaQuestTitle);
+ return `${cap(text.trim())} La beffa nacque dai versi affidati al cantore.`;
+}
+
+function dateText(){let d=S.day,year=1+Math.floor(d/360),season=["Primavera","Estate","Autunno","Inverno"][Math.floor((d%360)/90)];return `Anno ${year} · ${season} · giorno ${1+d%90}`;}
+function addLog(text,type=""){S.diary.unshift({day:S.day,text,type});if(S.diary.length>70)S.diary.pop();}
+function recordSoulEvent(type,detail=""){
+ S.soulHistory=S.soulHistory||[];
+ S.soulHistory.unshift({type,detail:String(detail||"").slice(0,180),day:S.day||0});
+ if(S.soulHistory.length>100)S.soulHistory.pop();
+}
+function classifySoulEvent(text){
+ const t=String(text||"").toLowerCase();
+ if(/perse .*braccio|perse .*occhio|menomazione irreversibile|perduto definitivamente/.test(t))return "mutilation";
+ if(/riuscì a prevalere|ebbe la meglio|sconfisse l'avversario|mise in fuga l'avversario|vinse la contesa|riuscì a sconfiggere|vittoria|trionfo/.test(t))return "victory";
+ if(/fu sconfitto|venne sconfitto|subì una sconfitta|ritirata disonorevole|senza aver conquistato gloria|fu lasciato a terra|perse definitivamente|fallì|si spezzò per sempre|si spezzò irrimediabilmente|rapporto.*compromess|promessa d'amore.*fraintesa|tradimento/.test(t))return "wound";
+ if(/amore|amante|dama|promessa|legame|compagno|amicizia/.test(t))return "bond";
+ if(/salvò|liberò|protesse|difese|soccorse/.test(t))return "mercy";
+ return "memory";
+}
+function addHero(text){S.heroChronicle.unshift({day:S.day,text});if(S.heroChronicle.length>40)S.heroChronicle.pop();const type=classifySoulEvent(text);if(type!=="memory")recordSoulEvent(type,text);}
+function addWorld(text){S.worldChronicle.unshift({day:S.day,text});if(S.worldChronicle.length>60)S.worldChronicle.pop();}
+function moveTo(place){
+ if(!MAP_PLACES[place])return;
+ if(!Array.isArray(S.mapHistory))S.mapHistory=[];
+ if(S.location!==place){S.location=place;S.mapHistory.push({place,day:S.day});if(S.mapHistory.length>80)S.mapHistory.shift();}
+}
+function wanderToNextPlace(){
+ const options=ROUTES[S.location]||LOCATIONS;
+ const next=pick(options);
+ moveTo(next);
+}
+function addObject(name){
+ if(S.objects.includes(name))return false;
+ S.objects.push(name);
+ if(S.objects.length>18){
+  const protectedItems=new Set(BOSSES.map(b=>b.reward));
+  let index=S.objects.findIndex((x,i)=>i>=3&&!protectedItems.has(x));
+  if(index<0)index=S.objects.findIndex(x=>!protectedItems.has(x));
+  if(index>=0)S.objects.splice(index,1);
+ }
+ return true;
+}
+const FAME_RANKS=[[0,"Sconosciuto"],[4,"Cavaliere errante"],[9,"Di nome conosciuto"],[15,"Cavaliere apprezzato"],[22,"Di buona fama"],[30,"Rinomato"],[40,"Illustre"],[52,"Celebre"],[66,"Famoso in molte terre"],[82,"Eroe celebrato"],[100,"Leggendario"],[125,"Immortale nella memoria"]];
+function fameTitle(value){let rank=FAME_RANKS[0][1];for(const [threshold,title] of FAME_RANKS){if(value>=threshold)rank=title;else break;}return rank;}
+function person(name,role="cavaliere"){return {name,role,alive:true,relation:"conoscente",memory:"",traits:{Coraggio:50,Prudenza:50,Vanità:50,Astuzia:50,Galanteria:50,Generosità:50,Impulsività:50,Superstizione:50}};}
+function chooseLiteraryCharacter(){
+ let seen=Array.isArray(S.characterMemory)?S.characterMemory:[];
+ let pool=LITERARY_CHARACTERS.filter(c=>!seen.slice(0,9).includes(c.name));
+ if(!pool.length)pool=LITERARY_CHARACTERS.slice();
+ let total=pool.reduce((n,c)=>n+(c.rarity||1),0),r=Math.random()*total;
+ for(const c of pool){r-=c.rarity||1;if(r<=0)return c;}
+ return pool[pool.length-1];
+}
+function literaryEncounter(){
+ const c=chooseLiteraryCharacter();
+ if(!Array.isArray(S.characterMemory))S.characterMemory=[];
+ S.characterMemory.unshift(c.name);S.characterMemory=S.characterMemory.slice(0,18);
+ let p=S.people.find(x=>x.name===c.name);
+ if(!p){p=person(c.name,c.role);p.source=c.work;p.relation="figura incontrata nel viaggio";p.memory=c.description;S.people.push(p);}
+ const lines={
+  hero:`si imbatté in ${c.name}, ${c.role}, del quale aveva già udito cantare le imprese`,
+  heroine:`incontrò ${c.name}, ${c.role}, la cui fama aveva raggiunto anche quelle contrade`,
+  antagonist:`si trovò al cospetto di ${c.name}, ${c.role}, la cui reputazione non prometteva nulla di buono`,
+  magician:`incontrò ${c.name}, ${c.role}, avvolto in un'aura di mistero e potere`,
+  giant:`si imbatté in ${c.name}, ${c.role}, una figura tanto imponente da oscurare per un momento il sentiero`
+ };
+ let result=`${S.hero.name} ${lines[c.kind]||lines.hero}. ${c.description}`;
+ if(Math.random()<.22){const verse=pick(CANTOR_VERSES);result+=` Un cantore ricordò: «${verse.text}» (${verse.source}).`;}
+ return result;
+}
+const BOSSES=[
+ {name:"Rodomonte",source:"Ludovico Ariosto, Orlando furioso",kind:"campione",threat:17,description:"il terribile re di Sarza, superbo e quasi invincibile nell'impeto della battaglia",reward:"La scimitarra di Rodomonte",prize:"Una lama enorme, incisa con il nome del re di Sarza."},
+ {name:"Mandricardo",source:"Ludovico Ariosto, Orlando furioso",kind:"campione",threat:15,description:"il re dei Tartari, che cerca gloria e armi degne della propria forza",reward:"Lo scudo di Mandricardo",prize:"Uno scudo recante un'insegna tartara e ammaccature profonde."},
+ {name:"Gradasso",source:"Matteo Maria Boiardo e Ludovico Ariosto",kind:"campione",threat:16,description:"il re saraceno che pretende per sé la spada di Orlando e il cavallo Baiardo",reward:"Il guanto d'arme di Gradasso",prize:"Un guanto ferrato, tanto pesante da sembrare fatto per una mano gigantesca."},
+ {name:"Agricane",source:"Matteo Maria Boiardo, Orlando innamorato",kind:"campione",threat:15,description:"il re guerriero che affrontò Orlando in un duello memorabile",reward:"La fibbia d'oro di Agricane",prize:"Una fibbia regale, ornata con figure di animali selvatici."},
+ {name:"Atlante",source:"Matteo Maria Boiardo e Ludovico Ariosto",kind:"mago",threat:14,description:"il mago che imprigiona i cavalieri nelle illusioni del suo castello incantato",reward:"Il talismano di Atlante",prize:"Un talismano che reca un castello dalle torri impossibili."},
+ {name:"Orrilo",source:"Ludovico Ariosto, Orlando furioso",kind:"mostro",threat:14,description:"il brigante mostruoso che sembra non poter essere ucciso finché non gli venga strappato il segreto della sua vita",reward:"La ciocca invulnerabile di Orrilo",prize:"Una ciocca prodigiosa, custodita in un piccolo reliquiario di ferro."},
+ {name:"Passamonte",source:"Luigi Pulci, Morgante",kind:"gigante",threat:13,description:"uno dei giganti incontrati nel mondo smisurato e grottesco di Morgante",reward:"Il boccale di Passamonte",prize:"Un boccale smisurato, decorato con rozze figure di giganti."},
+ {name:"Morgante",source:"Luigi Pulci, Morgante",kind:"gigante",threat:18,description:"il gigante convertito e compagno di avventure, qui incontrato in una prova d'armi nata da un equivoco colossale",reward:"Il guanto di Morgante",prize:"Un guanto enorme, che il cavaliere può usare soltanto come borsa da viaggio."},
+ {name:"L'Orca di Ebuda",source:"Ludovico Ariosto, Orlando furioso",kind:"mostro",threat:19,description:"la creatura marina alla quale vengono sacrificate le fanciulle dell'isola",reward:"La scaglia dell'Orca",prize:"Una scaglia dura e iridescente, fredda come acqua profonda."},
+ {name:"Il drago di Falerina",source:"Tradizione cavalleresca, Orlando innamorato e Orlando furioso",kind:"mostro",threat:17,description:"un drago che custodisce i giardini incantati e sputa fuoco sulle armature",reward:"La scaglia del drago di Falerina",prize:"Una scaglia nera che conserva un tenue calore."},
+ {name:"Il gigante della Valle",source:"Tradizione dei cantari cavallereschi",kind:"gigante",threat:14,description:"un gigante armato di tronco d'albero, signore di un passo montano",reward:"Il dente del gigante della Valle",prize:"Un dente grande quanto un pugnale, forato per essere portato al collo."},
+ {name:"Il guardiano della Sibilla",source:"Guerino il Meschino e tradizione cavalleresca",kind:"mostro",threat:16,description:"una creatura prodigiosa posta a guardia delle soglie della montagna incantata",reward:"La campanella del guardiano",prize:"Una campanella d'argento il cui suono pare giungere da molto lontano."}
+];
+function chooseBoss(){
+ const recent=Array.isArray(S.bossMemory)?S.bossMemory:[];
+ let pool=BOSSES.filter(b=>!recent.slice(0,7).includes(b.name));
+ if(!pool.length)pool=BOSSES.filter(b=>recent[0]!==b.name);
+ return pick(pool.length?pool:BOSSES);
+}
+function resolveBossEncounter(){
+ const h=S.hero,b=chooseBoss();
+ S.bossMemory=S.bossMemory||[];S.bossMemory.unshift(b.name);S.bossMemory=S.bossMemory.slice(0,12);
+ const injuryCount=(h.injuries||[]).length;
+ let score=rand(0,100)+(h.traits.Coraggio-50)*.24+(h.traits.Astuzia-50)*.14+(h.level-1)*3;
+ if(h.condition==="Ferito")score-=10;
+ if(h.condition==="Gravemente ferito")score-=23;
+ if(injuryCount)score-=Math.min(15,injuryCount*5);
+ const victory=score>58+b.threat*.55;
+ const narrow=score>37+b.threat*.32;
+ let text;
+ if(victory){
+  const gained=addObject(b.reward);
+  h.xp+=9;h.fame=Math.min(125,h.fame+4);
+  text=`Un incontro eccezionale attese ${h.name}: ${b.name}, ${b.description}, gli sbarrò il cammino. Dopo uno scontro memorabile, ${h.name} ${pick(["riuscì a prevalere", "ebbe la meglio con un colpo audace", "sconfisse l'avversario dopo una lotta aspra e incerta"])}. ${gained?`Come trofeo conservò ${b.reward.toLowerCase()}: ${b.prize}`:`La vittoria fu celebrata, ma il trofeo di ${b.name} era già entrato nella sua collezione.`}`;
+ }else if(narrow){
+  h.condition=h.condition==="Gravemente ferito"?"Gravemente ferito":"Ferito";
+  h.fame=Math.max(0,h.fame-1);
+  text=`Un incontro eccezionale attese ${h.name}: ${b.name}, ${b.description}, lo sfidò a singolar tenzone. Il combattimento fu feroce; ${h.name} riuscì infine a sottrarsi allo scontro, ferito e senza aver conquistato gloria.`;
+ }else{
+  h.condition="Gravemente ferito";h.fame=Math.max(0,h.fame-2);
+  if(Math.random()<.12)S.activity="Prigioniero";
+  text=`Un incontro eccezionale attese ${h.name}: ${b.name}, ${b.description}, lo affrontò con una superiorità schiacciante. Il cavaliere fu sconfitto e lasciato a terra; quando riprese i sensi, il nemico era scomparso. La fama ne uscì ammaccata, ma la sua storia non finì.`;
+ }
+ S.day+=rand(.45,.9);
+ S.hero.xp+=2;
+ const arcText=advanceMajorArcs();
+ if(arcText)text+=arcText;
+ addLog(text,"major");addHero(text);
+ addWorld(`Le cronache riferiscono che ${h.name} si è misurato con ${b.name}, avversario tratto da ${b.source}.`);
+ wanderToNextPlace();
+ S.bossCountdown=Math.floor(rand(12,17));
+ return text;
+}
+function create(name,sex,faction){
+ S={version:"5.11",bossCountdown:Math.floor(rand(12,17)),bossMemory:[],hero:{name,sex,faction,level:1,xp:0,fame:0,condition:"In forma",traits:Object.fromEntries(TRAITS.map(t=>[t,Math.round(rand(30,70))]))},
+ day:0,pbProgress:0,pbTimeRemainder:0,majorArcs:[],milestones:[],arcSerial:0,arcEventCooldown:0,arcChecks:0,foregroundArcId:null,location:"Parigi",mapHistory:[{place:"Parigi",day:0}],characterMemory:[],beffaMemory:[],objectMemory:[],activity:"In viaggio",quest:null,questHistory:[],people:[],companions:[],objects:["Spada d'arme","Armatura ammaccata","Un mantello di buona fattura"],diary:[],heroChronicle:[],soulHistory:[],worldChronicle:[],worldMemory:[],worldRemainder:0,pb:0,pending:[],eventMemory:[],eventFamilyMemory:[],questMemory:[],lastEvent:"",lastSave:Date.now(),started:Date.now(),worldNote:"La corte di Carlo Magno è inquieta. Molte strade conducono all'avventura.",tickRemainder:0};
+ addLog(`${name} giunse alla corte di Carlo Magno, con una spada, un cavallo e più speranze che prudenza.`,"major");
+ addHero(`${name} iniziò il proprio errabondo cammino alla corte di Parigi.`);
+ addWorld("A Parigi, Carlo Magno tiene corte. Le antiche contese non sono sopite.");
+ $("creation").style.display="none";render();start();
+}
+function weightedEvent(){
+ let candidates=EVENTS.map(e=>{
+  let w=e.w;
+  if(S.eventMemory.slice(0,3).includes(e.id))w*=.38;
+  if(S.eventMemory.slice(0,6).filter(x=>x===e.id).length>1)w*=.55;
+  const familyRecent=(S.eventFamilyMemory||[]).slice(0,5);
+  const sameFamily=familyRecent.filter(x=>x===e.family).length;
+  if(sameFamily>=2)w*=.48;
+  else if(sameFamily===1)w*=.78;
+  if(S.quest && e.newQuest)w*=.3;
+  if(!S.quest && e.newQuest)w*=1.25;
+  if(S.companions.length && e.id==="companion")w*=.35;
+  if(S.hero.condition==="Ferito" && e.combat)w*=.65;
+  if(S.hero.condition==="Gravemente ferito" && e.combat)w*=.25;
+  if(e.world && Math.random()<.25)w*=.55;
+  if(e.kind==="rare" && S.eventMemory.slice(0,5).includes(e.id))w*=.5;
+  return {e,w};
+ }).filter(x=>x.w>0);
+ let total=candidates.reduce((n,x)=>n+x.w,0),r=Math.random()*total;
+ for(const x of candidates){r-=x.w;if(r<=0)return x.e;}
+ return candidates[candidates.length-1].e;
+}
+function startQuest(){
+ let q=pick(QUESTS);
+ S.quest={title:q[0],target:q[1],goal:q[2],progress:0,started:S.day,events:0};
+ S.questMemory.unshift(q[2]);S.questMemory=S.questMemory.slice(0,8);
+ addHero(`Prese avvio una nuova impresa: ${q[0]}.`);
+ return `Prese avvio una nuova impresa: ${q[0]}.`;
+}
+function resolveCombat(){
+ const h=S.hero,enemy=pick(["un cavaliere saraceno","un gigante armato di mazza","tre briganti","un campione arrogante","un guerriero mascherato"]);
+ let score=rand(0,100)+(h.traits.Coraggio-50)*.22+(h.traits.Astuzia-50)*.12+(h.level-1)*3;
+ if(h.condition==="Ferito")score-=12;if(h.condition==="Gravemente ferito")score-=28;if(h.injuries&&h.injuries.length)score-=Math.min(18,h.injuries.length*9);
+ let outcome;
+ if(score>58){outcome=pick(["lo sconfisse dopo un aspro scambio di colpi","ebbe la meglio con un colpo fortunato","mise in fuga l'avversario, che lasciò sul terreno il proprio elmo"]);h.xp+=5;h.fame+=2;}
+ else if(score>36){outcome=pick(["si ritirò con una ferita e l'onore appena ammaccato","fu costretto a fuggire, inseguito dalle risate del rivale","il combattimento venne interrotto dall'arrivo di una compagnia armata"]);h.condition="Ferito";h.fame=Math.max(0,h.fame-1);}
+ else {outcome=pick(["venne sconfitto e lasciato a terra, privo di sensi","fu catturato e condotto in una fortezza vicina","riuscì a fuggire, ma dovette abbandonare parte del proprio equipaggiamento"]);h.condition="Gravemente ferito";h.fame=Math.max(0,h.fame-2);if(Math.random()<.35){S.activity="Prigioniero";}}
+ return `${cap(enemy)} gli sbarrò la strada: ${h.name} ${outcome}.`;
+}
+function triggerPB(){
+ if(!S.pending.length)return null;
+ const pending=S.pending[0];
+ if(S.day<pending.earliest)return null;
+ if(Math.random()>.42)return null;
+ S.pending.shift();
+ if(pending.poem){
+  const result=resolveBeffa(pending);
+  addHero(result);
+  return result;
+ }
+ // Compatibilità con le vecchie partite: le complicazioni già programmate vengono convertite in una beffa lieve.
+ return resolveBeffa({cost:10,tags:[],poem:"",legacy:true});
+}
+
+function maybeQuestProgress(e){
+ if(!S.quest)return "";
+ S.quest.events++;
+ S.quest.progress++;
+ if(S.quest.progress>=rand(3,6)){
+  let q=S.quest.title;
+  let result=pick(["riuscì nell'impresa, non senza qualche imprevisto","scoprì che la faccenda era assai diversa da come gli era stata raccontata","trovò ciò che cercava, ma un nuovo problema si presentò immediatamente"]);
+  S.hero.fame+=3;S.hero.xp+=8;S.questHistory.unshift({day:S.day,title:q,result});S.questHistory=S.questHistory.slice(0,12);S.quest=null;
+  addHero(`Conclusa l'impresa: ${q}. ${result}.`);
+  return ` Dopo molte peripezie, ${result}. L'impresa è conclusa.`;
+ }
+ return "";
+}
+function worldPulse(){
+ if(Math.random()>.78)return;
+ const reports=[
+ "Una compagnia franca ha attraversato la Borgogna, chiedendo viveri ai villaggi.",
+ "Un signore dei Pirenei ha rotto un'antica alleanza e radunato i propri uomini.",
+ "A Parigi si prepara una giostra in onore di Carlo Magno.",
+ "Mercanti giunti dall'Oriente raccontano di una città governata da una regina guerriera.",
+ "Una fortezza sul confine è passata di mano dopo un assedio di tre giorni.",
+ "Un'ambasceria saracena ha chiesto udienza alla corte, ma il colloquio è stato rinviato.",
+ "Nelle campagne si dice che un drago abbia preso dimora presso una sorgente.",
+ "Due casate hanno stretto pace con un matrimonio, benché nessuno sembri soddisfatto.",
+ "Un gruppo di pellegrini è scomparso lungo la via per Roncisvalle.",
+ "Un astrologo di corte ha annunciato un prodigio, senza riuscire a spiegare quale.",
+ "Una nave carica di spezie è approdata con settimane di ritardo e una storia incredibile.",
+ "Un editto imperiale ha richiamato alle armi cavalieri e fanti delle terre di confine.",
+ "Un torneo è stato sospeso dopo che il premio, un cavallo bianco, ha disarcionato il banditore.",
+ "Si diffonde la voce di un castello errante che compare in luoghi diversi a ogni tramonto.",
+ "Il conte di Borgogna è stato deposto dai propri vassalli, ma sostiene di essersi ritirato spontaneamente.",
+ "Una carestia minaccia tre villaggi e i monasteri della regione hanno aperto i granai.",
+ "Una disputa per il controllo di un guado rischia di riaccendere una guerra di confine.",
+ "A Saragozza è stato proclamato un nuovo emiro, accolto con prudenza dai nobili locali.",
+ "Un'ambasceria partita per negoziare la pace non ha fatto ritorno.",
+ "Una reliquia contesa è stata esposta al pubblico e due città ne rivendicano la proprietà.",
+ "Un incendio ha danneggiato il quartiere dei mercanti di Parigi; le cause restano ignote.",
+ "Un capitano di ventura ha cambiato padrone portando con sé metà della guarnigione.",
+ "Un'antica strada romana è stata riaperta dopo il crollo di un ponte medievale.",
+ "Si racconta che una fontana presso Albracca restituisca la giovinezza, ma soltanto ai bugiardi.",
+ "Una flotta di corsari è stata avvistata presso le isole Ebridi.",
+ "Il raccolto è abbondante nelle terre del nord, mentre a sud i campi sono stati devastati dalla siccità.",
+ "Un monastero ha chiesto protezione imperiale dopo aver ricevuto minacce anonime.",
+ "Un principe ha promesso ricompense a chi saprà ritrovare il suo falcone bianco.",
+ "Le guardie di una città hanno chiuso le porte per una disputa fra il podestà e i mercanti.",
+ "Una compagnia di attori itineranti sostiene di aver assistito a un'apparizione sulla via per Parigi.",
+ "Un ponte sul Reno è crollato durante il passaggio di un convoglio di carri.",
+ "Un nobile ha rinunciato ai propri titoli per entrare in un ordine religioso.",
+ "Una nuova tassa sui mercati ha provocato proteste in diversi borghi.",
+ "Un messaggero annuncia che una principessa è stata vista cavalcare in abiti maschili verso oriente.",
+ "Un esercito si è ritirato senza combattere dopo aver ricevuto una lettera misteriosa.",
+ "Una disputa fra due vescovi è stata rimessa alla decisione di Carlo Magno.",
+ "Un drappello di cavalieri senza insegne è stato avvistato ai margini della foresta delle Ardenne.",
+ "Una frana ha rivelato l'ingresso di una cripta sotto le mura di una città abbandonata.",
+ "I mercanti lamentano la scomparsa di numerosi carri lungo la strada per Saragozza.",
+ "Un sovrano d'Africa ha inviato alla corte un dono tanto prezioso quanto inquietante.",
+ "Un'alleanza fra tre città mercantili minaccia di cambiare le rotte dei commerci.",
+ "Un pretendente al trono ha raccolto sostenitori nelle fortezze del nord.",
+ "Una lunga siccità ha spinto intere famiglie ad abbandonare i villaggi di confine.",
+ "Un esercito straniero ha chiesto libero passaggio attraverso le terre imperiali.",
+ "Una giovane contessa ha assunto il governo dopo la misteriosa scomparsa del marito.",
+ "Un gruppo di pellegrini riferisce di aver visto una città illuminata sotto le acque di un lago.",
+ "Le milizie di due signori si sono affrontate per il possesso di un ponte e di un antico pedaggio.",
+ "Una nuova zecca ha iniziato a battere monete che recano il volto di un sovrano ancora sconosciuto.",
+ "A corte si discute se inviare un'ambasceria o dichiarare guerra alle terre d'oltremare.",
+ "Un monastero ha annunciato il ritrovamento di un manoscritto attribuito a un profeta antico.",
+ "Una compagnia di mercenari offre i propri servigi al miglior offerente, senza distinguere fra cristiani e saraceni.",
+ "Una città ha chiuso le porte dopo che il suo governatore è stato trovato addormentato da tre giorni.",
+ "Un incendio ha distrutto gli archivi di una casata; i suoi rivali parlano di un incidente provvidenziale.",
+ "Un drago è stato avvistato sopra le montagne, ma i pastori sostengono che fosse un'enorme aquila.",
+ "Un trattato di pace è stato firmato, ma una delle parti nega di aver inviato i propri ambasciatori.",
+ "Un pontefice ha convocato i signori della regione per discutere di una reliquia contesa.",
+ "Un'antica fortezza è stata trovata vuota, con le tavole apparecchiate e i fuochi ancora accesi.",
+ "Una rivolta di contadini ha costretto un signore locale a sospendere i tributi per un'intera stagione.",
+ "Una nave proveniente dalle isole del nord porta notizie di una regina che non invecchia.",
+ "Un torneo internazionale è stato annunciato: il premio sarà un cavallo che nessuno è riuscito a domare.",
+ "Un principe è stato promesso in sposa a una dama che, secondo le voci, vive da anni in un castello incantato.",
+ "Due eserciti si fronteggiano da settimane senza combattere, in attesa di un segno celeste.",
+ "Una compagnia di attori itineranti è stata accusata di aver previsto con esattezza la caduta di un castellano.",
+ "Il prezzo del grano è salito nelle città, mentre i porti sono pieni di navi cariche di spezie.",
+ "Una carovana scomparsa nel deserto è ricomparsa alle porte di una città, senza che i viaggiatori ricordino il tragitto.",
+ "Un signore ha proclamato un'amnistia generale, ma ha escluso dalla grazia il proprio cancelliere.",
+ "Una disputa dinastica ha diviso una casata: fratelli e sorelle reclamano tutti la stessa corona.",
+ "Un pellegrinaggio è diventato una processione armata dopo l'attacco a un santuario.",
+ "Un astronomo sostiene che una nuova stella annunci la nascita di un eroe o la fine di un regno."
+ ];
+ reports.push(
+  "A Roncisvalle alcuni pastori giurano di aver udito il corno di Orlando risuonare fra le gole.",
+  "Un viandante proveniente dalla Fonte di Merlino racconta di aver visto il proprio futuro riflesso nell'acqua.",
+  "Sull'Isola di Ebuda sono state trovate nuove catene spezzate e orme gigantesche sulla sabbia.",
+  "Dal Regno di Logistilla è giunta un'ambasceria recante doni e ammonimenti contro gli incanti di Alcina.",
+  "Nel Giardino di Falerina i sentieri sarebbero mutati durante la notte, imprigionando una compagnia di armigeri.",
+  "Una carovana ha raggiunto la Valle del Nilo portando notizie di Guerino e delle sue peregrinazioni.",
+  "Al Ponte della Morte un cavaliere sconosciuto ha sconfitto tre sfidanti senza sguainare la spada.",
+  "Alla Rocca di Tristano si prepara una giostra alla quale sono attesi campioni da molte contrade.",
+  "Nella Terra dei Giganti si cercano uomini abbastanza arditi da recuperare una campana grande quanto una torre.",
+  "Al Castello di Morgante un oste sostiene di aver servito una cena a due ospiti di statura smisurata.",
+  "Mercanti del Catai riferiscono che Angelica sarebbe stata vista cavalcare verso occidente.",
+  "Si dice che Agricane abbia mandato una nuova sfida ai campioni di Carlo Magno.",
+  "Un cantore racconta le imprese di Margutte, ma nessuno concorda sul numero delle sue bisacce."
+ );
+ const recent=S.worldMemory||[];
+ const available=reports.filter(x=>!recent.slice(0,10).includes(x));
+ const report=pick(available.length?available:reports);
+ S.worldMemory=[report,...recent].slice(0,18);S.worldNote=report;addWorld(report);
+}
+function runEvent(force=false){
+ if(!S||paused)return;
+ S.day+=rand(.18,.48);
+ if(S.hero.condition==="Gravemente ferito" && Math.random()<.22)S.hero.condition="Ferito";
+ else if(S.hero.condition==="Ferito" && Math.random()<.20)S.hero.condition="In forma";
+ if(S.activity==="Prigioniero" && Math.random()<.55){
+  S.activity="In viaggio";wanderToNextPlace();
+  let t="Con un audace stratagemma, o forse per una svista dei carcerieri, riuscì a fuggire dalla prigionia.";
+  addLog(t,"major");addHero(t);render();return;
+ }
+ let pb=triggerPB();
+ if(pb){addLog(pb,"major");S.hero.xp+=1;render();return;}
+ if(typeof S.bossCountdown!=="number")S.bossCountdown=Math.floor(rand(12,17));
+ S.bossCountdown--;
+ if(S.bossCountdown<=0){resolveBossEncounter();render();return;}
+ const e=weightedEvent();S.lastEvent=e.id;S.eventMemory.unshift(e.id);S.eventMemory=S.eventMemory.slice(0,18);
+ S.eventFamilyMemory=S.eventFamilyMemory||[];S.eventFamilyMemory.unshift(e.family||e.id);S.eventFamilyMemory=S.eventFamilyMemory.slice(0,18);
+ let text;
+ if(e.literaryEncounter)text=literaryEncounter();
+ else if(e.localLore){const tales=PLACE_STORIES[S.location]||["si fermò in quel luogo e ascoltò una leggenda che gli abitanti custodivano da generazioni."];text=`${S.hero.name} ${pick(tales)}`;}
+ else if(e.combat)text=resolveCombat();
+ else text=`${S.hero.name} ${pick(e.texts)}`;
+ if(e.romance){
+  let dama=pick(["Isabella","Doralice","Fiordiligi","una dama senza nome"]);
+  let p=person(dama,"dama");p.relation="interesse amoroso";p.memory="Il primo incontro avvenne durante un viaggio.";
+  if(!S.people.some(x=>x.name===dama))S.people.push(p);
+  text+=` Si chiamava ${dama}.`;
+  if(S.quest && Math.random()<.3){S.quest.title="conquistare il cuore di "+dama;text+=" Per un momento dimenticò ogni altra impresa.";}
+ }
+ if(e.newQuest && !S.quest)text+= " "+startQuest();
+ if(e.newCompanion){
+  let n=pick(COMPANION_NAMES.filter(n=>!S.companions.includes(n)));
+  if(S.companions.length<2){S.companions.push(n);let p=person(n);p.relation="compagno";p.memory="Viaggia al fianco del protagonista.";S.people.push(p);text+=` ${n} decise di accompagnarlo.`;}
+  else text+=" La compagnia era già numerosa e il cavaliere declinò l'offerta.";
+ }
+ if(e.capture){S.activity="Prigioniero";text+=" La sua libertà, per il momento, era perduta.";}
+ if(e.magic){const found=drawObject("curiosita");if(addObject(found))text+=` Trovò ${found.toLowerCase()}.`;else text+=" La meraviglia si rivelò simile a un oggetto che già possedeva.";}
+  if(e.objectReward){const found=drawObject("any");if(addObject(found))text+=` Conservò ${found.toLowerCase()} come ricordo del ritrovamento.`;else text+=" Il ritrovamento non aggiunse nulla al suo già curioso equipaggiamento.";}
+  if(e.comic && Math.random()<.45){const found=drawObject("bizzarri");if(addObject(found))text+=` Come ricompensa ricevette ${found.toLowerCase()}.`;if(Math.random()<.5)S.hero.fame=Math.max(0,S.hero.fame-1);}
+ if(e.id==="meeting" && Math.random()<.48){
+  const c=chooseLiteraryCharacter();
+  if(!S.people.some(x=>x.name===c.name)){let p=person(c.name,c.role);p.source=c.work;p.relation="figura incontrata nel viaggio";p.memory=c.description;S.people.push(p);S.characterMemory=S.characterMemory||[];S.characterMemory.unshift(c.name);S.characterMemory=S.characterMemory.slice(0,18);text+=` La figura si presentò come ${c.name}, ${c.role}, protagonista di molte storie cavalleresche.`;}
+ }
+ if(e.id==="mishap" && Math.random()<.15){const protectedItems=new Set(BOSSES.map(b=>b.reward));let idx=S.objects.findIndex(x=>x!=="Spada d'arme"&&!protectedItems.has(x));if(idx>0){let lost=S.objects.splice(idx,1)[0];text+=` Smarrì ${lost.toLowerCase()}.`;}}
+ let questExtra=maybeQuestProgress(e);text+=questExtra;
+ let arcExtra=advanceMajorArcs();text+=arcExtra;
+ let duration=rand(e.time[0],e.time[1]);S.day+=duration;
+ S.hero.xp+=e.xp||1;
+ if(S.hero.xp>=S.hero.level*18){S.hero.xp-=S.hero.level*18;S.hero.level++;addHero(`${S.hero.name} raggiunse il livello ${S.hero.level}; la sua fama cominciò a precederlo.`);}
+ S.hero.fame=Math.max(0,Math.min(125,S.hero.fame));
+ if(e.kind==="significant"||e.kind==="rare"||e.world||e.comic)addHero(text);
+ addLog(text,e.kind==="significant"||e.kind==="rare"?"major":e.world?"world":"");
+ if(Math.random()<.12){let t=pick(TRAITS);S.hero.traits[t]=Math.max(5,Math.min(95,S.hero.traits[t]+(Math.random()<.5?-1:1)*2));}
+ wanderToNextPlace();
+ 
+ render();
+}
+function openPoemModal(){if(!S)return;$("poemText").value="";$("poemCost").value="10";poemPreview();$("poemModal").style.display="flex";}
+function closePoemModal(){$("poemModal").style.display="none";}
+function submitPoem(){
+ const cost=Number($("poemCost").value),poem=$("poemText").value.trim(),verses=poem.split("/").map(x=>x.trim()).filter(Boolean);
+ if(!poem||verses.length<2){alert("Componi almeno due versi, separandoli con /.");return;}
+ if(![10,50,100,250,500].includes(cost)){alert("Scegli un livello di spesa valido.");return;}
+ if(S.pb<cost){alert(`Non hai abbastanza Punti Beffardi: ne servono ${cost}, ma ne possiedi ${S.pb}.`);return;}
+ const tags=analyzePoem(poem);S.pb-=cost;
+ S.pending.push({poem,verses,tags,cost,earliest:S.day+rand(.7,2.2),submittedDay:S.day});
+ const declamation=`Un cantore itinerante giunse lungo la strada e declamò questi versi, affidati alla Fortuna:
+«${verses.join(" / ")}»`;
+ addLog(declamation,"world");addHero(declamation);
+ addWorld(`Un cantore itinerante ha declamato versi destinati a mutare il cammino di ${S.hero.name}.`);
+ closePoemModal();save();render();
+}
+function tick(){
+ if(!S)return;
+ let now=Date.now(),elapsed=Math.min((now-lastTick)/1000,3600);lastTick=now;
+ if(paused)return;
+ // I Punti Beffardi maturano col tempo di gioco effettivo, non con il numero di eventi.
+ // Un punto ogni 4,8 secondi: circa 250 PB in venti minuti.
+ S.pbTimeRemainder=(S.pbTimeRemainder||0)+elapsed;
+ let gained=0;
+ while(S.pbTimeRemainder>=4.8){S.pbTimeRemainder-=4.8;S.pb++;gained++;}
+ if(gained){$("pb").textContent=S.pb;localStorage.setItem(STORE,JSON.stringify(S));}
+ S.tickRemainder+=elapsed;
+ S.worldRemainder=(S.worldRemainder||0)+elapsed;
+ // Il cavaliere vive una nuova vicenda con ritmo sostenuto, ma non frenetico.
+ while(S.tickRemainder>=24){S.tickRemainder-=24;runEvent();}
+ // Il mondo ha un proprio tempo: produce notizie indipendentemente dal protagonista.
+ while(S.worldRemainder>=30){S.worldRemainder-=30;worldPulse();render();}
+}
+function start(){if(timer)clearInterval(timer);lastTick=Date.now();timer=setInterval(tick,1000);}
+function render(){
+ if(!S)return;
+ $("worldDate").textContent=dateText();$("heroName").textContent=S.hero.name;
+ $("heroLine").textContent=`Cavaliere ${S.hero.sex==="f"?"cristiana":"cristiano"} · ${S.hero.faction==="mori"?"terre saracene":"schiera cristiana"}`;
+ $("level").textContent=S.hero.level;$("xp").textContent=S.hero.xp;$("xpbar").style.width=(S.hero.xp/(S.hero.level*18)*100)+"%";
+ $("fame").textContent=fameTitle(S.hero.fame);
+ $("condition").textContent=S.hero.condition+(S.hero.injuries&&S.hero.injuries.length?" · menomazione permanente":"");$("company").textContent=S.companions.length?S.companions.length+" compagni":"Solo";
+ $("questLabel").textContent=S.quest?"In corso":"Nessuna";
+  $("questSummary").innerHTML=S.questHistory&&S.questHistory.length?`<strong>${S.questHistory.length} imprese concluse</strong><br>${S.questHistory.slice(0,3).map(q=>"• "+esc(q.title)+" — "+esc(q.result)).join("<br>")}`:"Nessuna impresa ancora conclusa.";
+  $("pb").textContent=S.pb;$("location").textContent=S.location;$("faction").textContent=S.hero.faction==="mori"?"Mori":"Cristiani";
+ $("companions").textContent=S.companions.join(", ")||"Nessuno";$("activity").textContent=S.activity;$("runState").textContent=paused?"Tempo sospeso":"La Fortuna è in cammino";
+ $("traits").innerHTML=TRAITS.map(t=>`<div class="stat"><span>${t}</span><strong>${S.hero.traits[t]}</strong></div>`).join("");
+ const foreground=arcById(S.foregroundArcId);
+ $("currentQuest").innerHTML=`<div class="when">${foreground?'Vicenda maggiore in primo piano':'La vicenda principale'}</div><p>${foreground?`<strong>${esc(foreground.title)}</strong>. ${esc(foreground.core)} <span class='small'>(${foreground.progress} sviluppi)</span>`:S.quest?cap(S.quest.title)+". <span class='small'>Meta: "+S.quest.target+".</span>":"Nessuna impresa reclama il cavaliere. La strada è aperta."}</p>`;
+ $("diary").innerHTML=S.diary.map(x=>`<div class="story ${x.type}"><div class="when">${dateLabel(x.day)}</div><p>${esc(x.text)}</p></div>`).join("");
+ $("heroChronicle").innerHTML=S.heroChronicle.length?S.heroChronicle.map(x=>`<div class="person"><div class="small">${dateLabel(x.day)}</div>${esc(x.text)}</div>`).join(""):"<p class='empty'>La cronaca deve ancora cominciare.</p>";
+ $("worldChronicle").innerHTML=S.worldChronicle.length?S.worldChronicle.map(x=>`<div class="person"><div class="small">${dateLabel(x.day)}</div>${esc(x.text)}</div>`).join(""):"<p class='empty'>Il mondo attende notizie.</p>";
+ $("peopleList").innerHTML=S.people.length?S.people.map(p=>`<div class="person"><strong>${esc(p.name)}</strong> <span class="pill">${esc(p.role)}</span><div class="small">${esc(p.relation)}${p.memory?" · "+esc(p.memory):""}</div></div>`).join(""):"<p class='empty'>Il cavaliere non ha ancora stretto legami.</p>";
+ $("objectList").innerHTML=S.objects.map(o=>`<div class="person">✧ ${esc(o)}</div>`).join("");
+ $("pending").textContent=S.pending.length;$("pendingList").textContent=S.pending.length?S.pending.length+" beffa/e in attesa dell'interpretazione della Fortuna.":"Nessuna poesia attende ancora il proprio compimento.";
+ $("pbHint").textContent=`La Fortuna attende i tuoi versi. Disponibili ${S.pb} PB; maturi 1 punto ogni 4,8 secondi di gioco attivo. Le beffe costano 10, 50, 100, 250 o 500.`;
+ $("worldNote").textContent=S.worldNote;$("pauseBtn").textContent=paused?"Riprendi il tempo":"Sospendi il tempo";
+ $("spendPB").disabled=S.pb<10;
+ renderMap();
+ renderArcs();
+ renderSoulPortrait();
+}
+function renderSoulPortrait(){
+ if(!S||!S.hero)return;
+ const h=S.hero,inj=(h.injuries||[]).join(" ").toLowerCase(),traits=h.traits||{};
+ const rightArm=/braccio destro/.test(inj),leftArm=/braccio sinistro/.test(inj),rightEye=/occhio destro/.test(inj),leftEye=/occhio sinistro/.test(inj);
+ const history=S.soulHistory||[],count=t=>history.filter(e=>e.type===t).length;
+ const victories=count("victory"),wounds=count("wound"),bonds=count("bond"),mercy=count("mercy"),mutilations=count("mutilation");
+ const tragic=Math.min(5,wounds+(h.condition==="Gravemente ferito"?1:0)+Math.max(0,(h.injuries||[]).length-1));
+ const glory=Math.min(5,victories+Math.floor(Math.max(0,(h.fame||0)-40)/25));
+ const brave=(traits.Coraggio||50)>=68,proud=(traits.Vanità||50)>=68,gentle=(traits.Generosità||50)>=68,ardent=(traits.Impulsività||50)>=68,galant=(traits.Galanteria||50)>=68;
+ const broken=history.filter(e=>e.type==="wound"&&/amore|legame|rapporto|compagno|promessa|tradiment/i.test(e.detail||"")).length+
+  (S.people||[]).filter(p=>/spezzato|perduto|compromesso|tradimento/i.test((p.relation||"")+" "+(p.memory||""))).length;
+ const loves=(S.people||[]).filter(p=>/amore|amante|interesse amoroso|dama|rivalità sentimentale/i.test((p.relation||"")+" "+(p.role||""))).length;
+ const mood=broken>=2?"dolente":tragic>=3?"severo":brave&&glory>=2?"fiero":gentle&&mercy>0?"mite":ardent?"irrequieto":"grave";
+ const aura=tragic>glory+1?"#704b48":glory>tragic+1?"#b08a3d":gentle?"#65785a":"#806b55";
+ const skin=tragic>=4?"#b88f78":tragic>=2?"#c69c7d":"#d5ad88";
+ const hair=h.sex==="f"?"#4a3027":(proud?"#34251f":"#493326");
+ const hairStyle=(h.level||1)>8?"#b9a98b":hair;
+ const beard=h.sex!=="f"&&((traits.Vanità||50)<42||(h.level||1)>10);
+ const mouth=mood==="mite"?"M354 278 Q400 299 446 278":mood==="fiero"?"M354 285 Q400 277 446 285":mood==="dolente"?"M354 292 Q400 267 446 292":mood==="irrequieto"?"M354 283 Q400 298 446 283":"M354 286 Q400 286 446 286";
+ const scars=(h.injuries||[]).length?`<g fill="none" stroke="#873d32" stroke-width="4" stroke-linecap="round"><path d="M${rightEye?432:365} 220l${rightEye?22:-18} 34"/><path d="M${rightEye?450:344} 255l-9 12"/></g>`:"";
+ const eye=(x,lost)=>lost?`<path d="M${x-13} 232q14 -9 27 0" stroke="#55392f" stroke-width="6" fill="none"/><path d="M${x-16} 217l32 29" stroke="#873d32" stroke-width="4"/>`:`<path d="M${x-15} 231q15 -12 30 0q-15 12 -30 0" fill="#f0e2c7" stroke="#49372b" stroke-width="2"/><circle cx="${x}" cy="231" r="4.5" fill="#30251f"/>`;
+ const laurel=glory?`<g fill="none" stroke="#687b4d" stroke-width="5"><path d="M300 180q-58 -75 -22 -125M500 180q58 -75 22 -125"/><path d="M278 105l-20 -10m27 -3l-15 -15m25 0l-7 -18M522 105l20 -10m-27 -3l15 -15m-25 0l7 -18"/></g>`:"";
+ const rose=broken||loves?`<g transform="translate(258 155)"><path d="M0 22q-5 -24 10 -30q16 7 8 22q-9 12 -18 8" fill="${broken?"#8d382e":"#a45b55"}" stroke="#59352d" stroke-width="2"/><path d="M5 18q-8 20 -2 31" stroke="#53634c" stroke-width="3" fill="none"/><path d="M2 32q-14 -7 -16 2q10 8 16 -2" fill="#75815a"/></g>`:"";
+ const arm=(side,lost)=>lost?`<path d="M${side=== "L"?316:484} 350q${side==="L"?-25:25} 8 ${side==="L"?-32:32} 32l${side==="L"?3:-3} 20" fill="none" stroke="#a34b3c" stroke-width="17" stroke-linecap="round"/><path d="M${side==="L"?284:516} 397l${side==="L"?17:-17} 8" stroke="#e1c4a0" stroke-width="5"/>`:`<path d="M${side==="L"?316:484} 350q${side==="L"?-48:48} 20 ${side==="L"?-52:52} 93l${side==="L"?26:-26} 30q${side==="L"?24:-24}-10 -65Z" fill="#a68b62" stroke="#49372b" stroke-width="4"/>`;
+ const epithet=broken>=2?"Il cavaliere dal cuore segnato":tragic>glory?"Colui che porta il peso della sorte":glory>tragic?"Il favorito delle imprese":rightArm||leftArm||rightEye||leftEye?"Il cavaliere delle ferite":brave&&gentle?"Prode e cortese":proud?"D'animo superbo":"Pellegrino della Fortuna";
+ const marks=[];
+ if(rightArm||leftArm)marks.push(["Una perdita irreversibile","Il corpo reca la mutilazione che la sorte gli ha imposto. Non è un ornamento: è una parte della sua storia."]);
+ if(rightEye||leftEye)marks.push(["Lo sguardo ferito","La perdita di un occhio modifica il volto e il modo in cui il cavaliere guarda il mondo."]);
+ if((h.injuries||[]).length&&!rightArm&&!leftArm&&!rightEye&&!leftEye)marks.push(["Le cicatrici","Le ferite sono diventate segni permanenti del suo cammino."]);
+ if(glory)marks.push(["La gloria","Le vittorie e la fama hanno acceso l'aureola e lasciato l'alloro sul ritratto."]);
+ if(tragic)marks.push(["Il peso della sorte","Le sconfitte e le ferite hanno incupito i colori e indurito l'espressione."]);
+ if(loves)marks.push(["Gli affetti","Gli incontri sentimentali hanno lasciato una rosa nella cornice della memoria."]);
+ if(broken)marks.push(["Il cuore ferito","I legami compromessi o spezzati hanno mutato il volto: la rosa appassisce e lo sguardo si fa dolente."]);
+ if(mercy)marks.push(["La pietà","I gesti di protezione e soccorso hanno addolcito i tratti del cavaliere."]);
+ if(!marks.length)marks.push(["Una storia ancora da scrivere","Il volto è ancora giovane; la Fortuna non ha lasciato segni profondi."]);
+ const svg=`<svg viewBox="0 0 800 720" role="img" aria-label="Ritratto di ${esc(h.name)}">
+ <defs><radialGradient id="soulGlow"><stop offset="0" stop-color="${aura}" stop-opacity=".55"/><stop offset="1" stop-color="${aura}" stop-opacity="0"/></radialGradient><linearGradient id="soulMetal" x2="0" y2="1"><stop stop-color="#e5d7b4"/><stop offset=".5" stop-color="#92784f"/><stop offset="1" stop-color="#e2d4b5"/></linearGradient></defs>
+ <rect x="22" y="18" width="756" height="684" rx="8" fill="#e9dec8" stroke="#8e7957" stroke-width="5"/><rect x="34" y="30" width="732" height="660" rx="5" fill="none" stroke="#b49b70" stroke-width="2"/>
+ <circle cx="400" cy="315" r="250" fill="url(#soulGlow)"/><circle cx="400" cy="315" r="218" fill="none" stroke="${aura}" stroke-width="${3+Math.min(3,glory)}" opacity=".7"/><circle cx="400" cy="315" r="205" fill="none" stroke="#a58b60" stroke-width="1.5" stroke-dasharray="4 8"/>
+ ${laurel}${rose}
+ <path d="M210 650q10 -180 112 -232q68 -34 156 0q102 52 112 232Z" fill="#6b4935" stroke="#49372b" stroke-width="7"/><path d="M310 445l90 50l90 -50l46 205H264Z" fill="#a18a62" stroke="#49372b" stroke-width="5"/>
+ ${arm("L",leftArm)}${arm("R",rightArm)}
+ <path d="M343 407h114v75q-55 35 -114 0Z" fill="#c79c75" stroke="#49372b" stroke-width="4"/>
+ <path d="M315 175q-4 -100 85 -116q90 12 88 116l-20 174q-27 79 -67 79q-48 0 -70 -79Z" fill="${skin}" stroke="#49372b" stroke-width="5"/>
+ <path d="M318 179q-9 -93 82 -119q91 7 94 119q-31 -28 -52 -66q-39 37 -124 66Z" fill="${hairStyle}" stroke="#35271f" stroke-width="5"/><path d="M318 180q-17 68 -3 122q-26 -21 -24 -62q-4 -44 27 -60M473 180q17 68 3 122q26 -21 24 -62q4 -44 -27 -60" fill="${hairStyle}" stroke="#35271f" stroke-width="4"/>
+ ${eye(358,leftEye)}${eye(432,rightEye)}
+ <path d="M397 242q-8 18 -3 26l12 4" fill="none" stroke="#805b42" stroke-width="3"/><path d="M337 204q25 -20 55 -5M410 199q30 -15 54 5" fill="none" stroke="#49372b" stroke-width="${tragic>=3?11:8}" stroke-linecap="round"/>
+ <path d="${mouth}" fill="none" stroke="#704336" stroke-width="5" stroke-linecap="round"/>${beard?`<path d="M350 305q50 68 100 0q-5 75 -50 84q-45 -9 -50 -84Z" fill="${hairStyle}" opacity=".88"/>`:""}${scars}
+ <path d="M317 156q-3 -66 83 -89q90 15 83 89l-20 -26q-62 -15 -125 0Z" fill="url(#soulMetal)" stroke="#49372b" stroke-width="5"/><path d="M400 68v86M365 84l35 70l35 -70" stroke="#8b7047" stroke-width="3" fill="none"/>
+ <path d="M286 460q-18 -26 -7 -48q35 -30 79 -13l42 48l-46 60Z" fill="#8d382e" stroke="#49372b" stroke-width="5"/><path d="M514 460q18 -26 7 -48q-35 -30 -79 -13l-42 48l46 60Z" fill="#8d382e" stroke="#49372b" stroke-width="5"/>
+ <path d="M400 495l-38 66l38 92l38 -92Z" fill="#d5c49d" stroke="#49372b" stroke-width="4"/><path d="M400 516v112" stroke="#9b762f" stroke-width="4"/>
+ <text x="400" y="674" text-anchor="middle" font-family="Georgia" font-size="17" fill="#6f6049" font-style="italic">IMAGO ANIMI · ${esc(h.name.toUpperCase())}</text></svg>`;
+ $("soulPortrait").innerHTML=svg;$("soulName").textContent=h.name;$("soulEpithet").textContent=epithet;
+ $("soulMarks").innerHTML=marks.map(m=>`<div class="soul-mark"><strong>${esc(m[0])}</strong><span class="small">${esc(m[1])}</span></div>`).join("");
+ const reflection=broken>=2?"Il volto non ha dimenticato: le ferite degli affetti sono ormai parte della sua fisionomia.":tragic>glory?"La sorte gli ha tolto molto. Il volto si è fatto severo e porta i segni delle prove attraversate.":glory>tragic?"Le imprese hanno dato luce alla sua figura, ma nessuna gloria è definitiva.":"Ogni cicatrice, legame e impresa modifica lentamente questa immagine: non è un'armatura, ma la memoria visibile di una vita.";
+ $("soulReflection").textContent=reflection;
+}
+function renderMap(){
+ const svg=$("worldMap");if(!svg||!S)return;
+ if(!Array.isArray(S.mapHistory))S.mapHistory=[];
+ if(!S.mapHistory.length)S.mapHistory.push({place:S.location||"Parigi",day:S.day||0});
+ const lastRecorded=S.mapHistory[S.mapHistory.length-1];
+ if(lastRecorded.place!==S.location)S.mapHistory.push({place:S.location,day:S.day||0});
+ if(S.mapHistory.length>80)S.mapHistory=S.mapHistory.slice(-80);
+ const history=S.mapHistory;
+ const pts=history.map(h=>MAP_PLACES[h.place]).filter(Boolean);
+ const route=pts.map(p=>`${p.x},${p.y}`).join(" ");
+ const symbols=Object.entries(MAP_PLACES).map(([name,p])=>{
+  let mark="<circle cx='0' cy='0' r='5' fill='#8d382e' stroke='#f3e8cf' stroke-width='1.5'/>";
+  if(p.kind==="castle")mark="<path d='M-7 5V-3L-4 -3V-8L0 -4L4 -8V-3H7V5Z' fill='#8d382e' stroke='#5c3028' stroke-width='1'/>";
+  else if(p.kind==="forest")mark="<path d='M0 -9L-7 3H-3L-6 8H6L3 3H7Z' fill='#53634c' stroke='#354632' stroke-width='1'/>";
+  else if(p.kind==="mountain")mark="<path d='M-9 6L-2 -7L2 0L5 -4L11 6Z' fill='#887b68' stroke='#554b3e' stroke-width='1'/>";
+  else if(p.kind==="island")mark="<path d='M-9 2Q-4 -5 1 -1T9 1Q4 8 -4 6Z' fill='#9c895e' stroke='#6f5b39' stroke-width='1'/>";
+  else if(p.kind==="magic")mark="<path d='M0 -9L2 -2L9 0L2 2L0 9L-2 2L-9 0L-2 -2Z' fill='#8d382e' stroke='#f0d7a2' stroke-width='1'/>";
+  else if(p.kind==="field")mark="<path d='M-7 -4Q0 -9 7 -4M-7 1Q0 -4 7 1M-7 6Q0 1 7 6' fill='none' stroke='#8a754b' stroke-width='2'/>";
+  const dx=p.x>650?-8:10,anchor=p.x>650?"end":"start";
+  return `<g transform='translate(${p.x} ${p.y})'>${mark}<text x='${dx}' y='-9' text-anchor='${anchor}' class='place-label'>${esc(name)}</text></g>`;
+ }).join("");
+ const current=MAP_PLACES[S.location]||MAP_PLACES["Parigi"];
+ svg.innerHTML=`
+ <defs>
+  <pattern id='mapSpeckle' width='37' height='31' patternUnits='userSpaceOnUse'><circle cx='5' cy='8' r='.8' fill='#9c8158' opacity='.25'/><circle cx='25' cy='21' r='.65' fill='#9c8158' opacity='.2'/></pattern>
+  <filter id='softInk'><feGaussianBlur stdDeviation='.35'/></filter>
+ </defs>
+ <rect width='800' height='500' fill='#e9dfc9'/><rect width='800' height='500' fill='url(#mapSpeckle)'/>
+ <path d='M0 0H800V500H0Z' fill='none' stroke='#947b53' stroke-width='8'/><path d='M12 12H788V488H12Z' fill='none' stroke='#b49b70' stroke-width='1.5'/>
+ <g fill='#d7c9a8' stroke='#9b8865' stroke-width='2' stroke-linejoin='round'>
+  <path d='M74 155Q110 92 191 89Q226 52 301 77Q344 54 393 92Q450 82 472 129Q510 153 487 203Q457 224 465 268Q435 307 394 301Q369 346 319 340Q286 377 226 353Q175 366 151 325Q103 309 113 265Q73 235 74 155Z'/>
+  <path d='M500 218Q552 184 601 204Q652 185 696 225Q754 246 749 301Q770 350 719 393Q667 430 612 398Q562 414 535 370Q497 340 516 298Q482 258 500 218Z'/>
+  <path d='M100 402Q145 383 176 406Q194 430 161 450Q119 462 94 438Z'/>
+  <path d='M30 60Q51 43 68 61Q73 83 52 91Q30 84 30 60Z'/>
+ </g>
+ <g fill='none' stroke='#78909a' stroke-width='2' opacity='.75'><path d='M20 120Q90 145 40 205T75 315Q45 375 20 430'/><path d='M470 30Q510 65 480 105T500 175'/><path d='M600 440Q650 410 780 450'/></g>
+ <g fill='none' stroke='#8b7958' stroke-width='2' opacity='.9'><path d='M160 320L215 338L250 345L310 310L380 295L470 285'/><path d='M344 184L420 220L470 285'/><path d='M400 125L344 184L305 230'/></g>
+ <g fill='#53634c' opacity='.45'><path d='M435 345l12 -20 12 20zM451 356l12 -20 12 20zM468 347l12 -20 12 20zM120 210l12 -20 12 20zM137 221l12 -20 12 20z'/></g>
+ <g font-family='Georgia,serif' fill='#6f6049' font-style='italic'><text x='80' y='28' font-size='18' letter-spacing='3'>MARE OCCIDENTALE</text><text x='585' y='470' font-size='16' letter-spacing='2'>MARE DEL LEVANTE</text><text x='70' y='485' font-size='11'>HIC SUNT MIRABILIA</text><text x='610' y='38' font-size='12'>TERRE D'ORIENTE</text></g>
+ <g transform='translate(735 90)' stroke='#806b48' fill='none' stroke-width='2'><circle r='28'/><path d='M0 -35L7 0L0 35L-7 0Z' fill='#9b762f'/><path d='M-35 0L0 -7L35 0L0 7Z' fill='#f1e5ca'/><text x='0' y='-43' text-anchor='middle' fill='#6f6049' stroke='none' font-size='13'>N</text></g>
+ <polyline points='${route}' fill='none' stroke='#963e32' stroke-width='3' stroke-dasharray='7 6' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/>
+ ${symbols}
+ <g transform='translate(${current.x} ${current.y})'><circle r='15' fill='#f6e7bd' opacity='.8' stroke='#8d382e' stroke-width='2'/><text y='6' text-anchor='middle' font-size='21' fill='#6d2924'>♞</text></g>
+ <text x='400' y='477' text-anchor='middle' font-family='Georgia,serif' font-size='12' fill='#7b6848' font-style='italic'>Carta delle terre conosciute e di quelle appena immaginate</text>`;
+ $("mapCurrent").textContent=`Il cavaliere si trova: ${S.location}.`;
+ $("mapVisited").textContent=`Luoghi visitati: ${new Set(history.map(h=>h.place)).size}`;
+ const recent=history.slice(-10).reverse();
+ $("mapItinerary").innerHTML=recent.map((h,i)=>`<div class="person">${i===0?"♞ ":"· "}${esc(h.place)} <span class="small">— ${dateLabel(h.day)}</span></div>`).join("")||"Il viaggio deve ancora cominciare.";
+}
+function dateLabel(day){let d=Math.floor(day),year=1+Math.floor(d/360),season=["Primavera","Estate","Autunno","Inverno"][Math.floor((d%360)/90)];return `Anno ${year}, ${season.toLowerCase()} · giorno ${1+d%90}`;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){if(!S)return;S.lastSave=Date.now();localStorage.setItem(STORE,JSON.stringify(S));}
+function load(){
+ try{let raw=localStorage.getItem(STORE);if(!raw)return false;S=JSON.parse(raw);if(!S||!S.hero)return false;if(!Array.isArray(S.majorArcs))S.majorArcs=[];S.majorArcs.forEach(a=>{if(!Array.isArray(a.recentDevelopments))a.recentDevelopments=[];});if(!Array.isArray(S.milestones))S.milestones=[];if(typeof S.arcSerial!=="number")S.arcSerial=S.majorArcs.length;if(typeof S.arcChecks!=="number")S.arcChecks=0;if(typeof S.arcEventCooldown!=="number")S.arcEventCooldown=0;if(!S.foregroundArcId){const a=S.majorArcs.find(x=>x.status==="attiva");if(a)S.foregroundArcId=a.id;}if(!Array.isArray(S.questHistory)){S.questHistory=(S.heroChronicle||[]).filter(x=>x.text&&x.text.startsWith("Conclusa l'impresa: ")).map(x=>{const m=x.text.match(/^Conclusa l'impresa: (.+?)\. (.+)\.$/);return {day:x.day,title:m?m[1]:x.text.replace("Conclusa l'impresa: ",""),result:m?m[2]:"impresa conclusa"};});}if(!Array.isArray(S.objects))S.objects=[];S.objects=[...new Set(S.objects)];if(typeof S.pbProgress!=="number")S.pbProgress=0;if(typeof S.pbTimeRemainder!=="number")S.pbTimeRemainder=0;if(!Array.isArray(S.worldMemory))S.worldMemory=[];if(typeof S.worldRemainder!=="number")S.worldRemainder=0;if(!Array.isArray(S.mapHistory))S.mapHistory=[{place:S.location||"Parigi",day:S.day||0}];if(!Array.isArray(S.characterMemory))S.characterMemory=[];if(!Array.isArray(S.beffaMemory))S.beffaMemory=[];if(!Array.isArray(S.objectMemory))S.objectMemory=[];if(!Array.isArray(S.pending))S.pending=[];if(!Array.isArray(S.hero.injuries))S.hero.injuries=[];if(!Array.isArray(S.soulHistory))S.soulHistory=[];if(!S.soulHistory.length&&(S.heroChronicle||[]).length){S.heroChronicle.slice(0,40).forEach(e=>{const type=classifySoulEvent(e.text);if(type!=="memory")S.soulHistory.push({type,detail:String(e.text||"").slice(0,180),day:e.day||0});});}if(!Array.isArray(S.bossMemory))S.bossMemory=[];if(!Array.isArray(S.eventFamilyMemory))S.eventFamilyMemory=[];if(typeof S.bossCountdown!=="number")S.bossCountdown=Math.floor(rand(12,17));S.version="5.11";if(!Array.isArray(S.eventFamilyMemory))S.eventFamilyMemory=[];if(!MAP_PLACES[S.location])S.location="Parigi";
+  $("creation").style.display="none";
+  let elapsed=Math.min((Date.now()-(S.lastSave||Date.now()))/1000,86400*14);
+  // Ricostruzione sintetica: massimo 14 giorni reali di assenza.
+  let n=Math.min(80,Math.floor(elapsed/45));
+  for(let i=0;i<n;i++){if(Math.random()<.72)runEvent(true);else S.day+=.2;}
+  addLog(`Dopo l'assenza, il cavaliere riprende il cammino. Nel frattempo il mondo non è rimasto immobile.`,"world");
+  render();start();return true;
+ }catch(e){return false;}
+}
+function reset(){if(confirm("Vuoi davvero abbandonare questa storia e ricominciare?")){localStorage.removeItem(STORE);if(timer)clearInterval(timer);S=null;paused=false;$("creation").style.display="flex";}}
+// Musica originale sintetizzata dal browser: bordone, corda sfregata e pizzichi di liuto.
+// Il timbro richiama una piccola formazione medievale/antica (vielle o viola, liuto e salterio).
+let audioCtx=null,musicTimer=null,musicOn=false,musicStep=0;
+const modalNotes=[146.83,174.61,196.00,220.00,196.00,174.61,164.81,146.83,130.81,146.83,174.61,196.00,220.00,196.00,174.61,146.83];
+function envelope(g,now,peak,attack,release,duration){g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(peak,now+attack);g.gain.setValueAtTime(peak,now+Math.max(attack,duration-release));g.gain.exponentialRampToValueAtTime(.0001,now+duration);}
+function lute(freq,when,duration=.9){if(!audioCtx)return;const o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();o.type="triangle";o.frequency.setValueAtTime(freq,when);o2.type="sine";o2.frequency.setValueAtTime(freq*2.01,when);filter.type="lowpass";filter.frequency.setValueAtTime(1900,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.035,when+.012);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(filter);o2.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(when);o2.start(when);o.stop(when+duration+.03);o2.stop(when+duration+.03);}
+function bowed(freq,when,duration=1.75,level=.018){if(!audioCtx)return;const o=audioCtx.createOscillator(),sub=audioCtx.createOscillator(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain(),vib=audioCtx.createOscillator(),vg=audioCtx.createGain();o.type="sawtooth";o.frequency.setValueAtTime(freq,when);sub.type="triangle";sub.frequency.setValueAtTime(freq*.5,when);filter.type="lowpass";filter.frequency.setValueAtTime(1050,when);filter.Q.value=.7;vib.type="sine";vib.frequency.value=4.4;vg.gain.value=2.2;vib.connect(vg);vg.connect(o.frequency);envelope(g,when,level,.22,.38,duration);o.connect(filter);sub.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(when);sub.start(when);vib.start(when);o.stop(when+duration+.04);sub.stop(when+duration+.04);vib.stop(when+duration+.04);}
+function drone(freq,when,duration=3.4){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();o.type="sine";o.frequency.value=freq;f.type="lowpass";f.frequency.value=420;envelope(g,when,.012,.5,.7,duration);o.connect(f);f.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+duration+.05);}
+function musicLoop(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime,n=modalNotes[musicStep%modalNotes.length];bowed(n*2,now,1.55,.014);if(musicStep%2===0)lute(n*2,now+.03,.82);if(musicStep%4===0){drone(n,now,3.25);bowed(n*1.5,now+.05,2.1,.008);}if(musicStep%4===2)lute(n*3,now+.08,.7);musicStep++;}
+async function toggleMusic(force){const want=typeof force==="boolean"?force:!musicOn;if(want){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==="suspended")await audioCtx.resume();musicOn=true;if(musicTimer)clearInterval(musicTimer);musicLoop();musicTimer=setInterval(musicLoop,1050);}catch(e){musicOn=false;}}else{musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;}$("musicBtn").textContent=musicOn?"♫ Musica: attiva":"♫ Musica: spenta";}
+$("musicBtn").addEventListener("click",()=>toggleMusic());
+$("introContinue").addEventListener("click",()=>{$("introduction").style.display="none";$("creation").style.display="flex";});
+$("beginBtn").addEventListener("click",()=>{let n=$("nameInput").value.trim()||"Almerico";create(n,$("sexInput").value,$("factionInput").value);save();toggleMusic(true);});
+$("loadBtn").addEventListener("click",()=>{if(!load())alert("Non è stata trovata una partita salvata.");else toggleMusic(true);});
+$("saveBtn").addEventListener("click",()=>{save();alert("Partita salvata.");});
+$("resetBtn").addEventListener("click",reset);
+$("spendPB").addEventListener("click",openPoemModal);
+$("submitPoem").addEventListener("click",submitPoem);
+$("cancelPoem").addEventListener("click",closePoemModal);
+$("poemText").addEventListener("input",poemPreview);
+$("poemCost").addEventListener("change",poemPreview);
+$("pauseBtn").addEventListener("click",()=>{paused=!paused;lastTick=Date.now();render();});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");if(b.dataset.tab==="map")renderMap();if(b.dataset.tab==="arcs")renderArcs();if(b.dataset.tab==="soul")renderSoulPortrait();}));
+window.addEventListener("beforeunload",save);
+if(localStorage.getItem(STORE)){ $("loadBtn").textContent="Carica ultima partita"; }
+$("creation").style.display="none";$("introduction").style.display="flex";
+})();
+</script>
+</body>
+</html>
